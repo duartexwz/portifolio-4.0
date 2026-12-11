@@ -1,0 +1,20 @@
+/* SocialLinks.css */
+.ea-socials { grid-area: socials; }
+.ea-link { position: relative; }
+
+@media (hover: hover) {
+  .ea-link::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: calc(50% - 0.95em); height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ea-link:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ea-socials {
+    position: absolute; z-index: 3; font-size: max(13px, 13 * var(--ea-u));
+    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
+    left: 0;
+  }
+}

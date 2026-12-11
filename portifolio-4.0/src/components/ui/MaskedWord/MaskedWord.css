@@ -1,0 +1,4 @@
+/* MaskedWord.css */
+.ea-letter-mask {
+  clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
+}
