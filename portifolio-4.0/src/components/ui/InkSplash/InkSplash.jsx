@@ -1,14 +1,14 @@
 // InkSplash.jsx
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { animate, m, useMotionTemplate, useMotionValue, useTransform } from 'motion/react'
-import { EASE, useMayckon } from '../../../context/MayckonContext'
+import { EASE, DEFAULT_SPLASH, useMayckon } from '../../../context/MayckonContext'
 import './InkSplash.css'
 
 const SWEEP_EASE = [0.76, 0, 0.24, 1]
 const FLOOD = { fromRadius: 70, toRadius: 760 }
 
 export const InkSplash = ({ onOpen }) => {
-  const { NAME, SPLASH } = useMayckon()
+  const { name, SPLASH = DEFAULT_SPLASH } = useMayckon()
   const [tracing, setTracing] = useState(false)
   const [done, setDone] = useState(false)
   const openedRef = useRef(false)
@@ -88,19 +88,19 @@ export const InkSplash = ({ onOpen }) => {
 
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
             <text x={500} y={205} fontSize={195} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
-              {NAME.first.toUpperCase()}
+              {name.first.toUpperCase()}
             </text>
             <text x={500} y={375} fontSize={175} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
-              {NAME.last.toUpperCase()}
+              {name.last.toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
             <text x={500} y={205} fontSize={195} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
-              {NAME.first.toUpperCase()}
+              {name.first.toUpperCase()}
             </text>
             <text x={500} y={375} fontSize={175} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
-              {NAME.last.toUpperCase()}
+              {name.last.toUpperCase()}
             </text>
           </g>
         </svg>

@@ -13,7 +13,7 @@ const OPEN_SPRING = { stiffness: 90, damping: 17, mass: 0.9 }
 const REST = { rotateY: -24, rotateX: 6 }
 
 export const FeaturedBook = () => {
-  const { BOOK_CARD, BOOKS, MOTION, NAME } = useMayckon()
+  const { BOOK_CARD, BOOKS, MOTION, name } = useMayckon()
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const [cycled, setCycled] = useState(false)
@@ -186,7 +186,7 @@ export const FeaturedBook = () => {
                         ))}
                       </span>
                       <span className='ea-book-byline'>
-                        <span>{`${NAME.first} ${NAME.last}`.trim()}</span>
+                        <span>{`${name.first} ${name.last}`.trim()}</span>
                       </span>
                     </span>
                     <span className='ea-book-cover-inside'>

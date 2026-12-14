@@ -85,6 +85,16 @@ export const Navbar = () => {
         >
           {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
         </m.div>
+
+        <m.div
+          className='ea-nav-legal'
+          initial={{ opacity: 0, transform: 'translateY(8px)' }}
+          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + (right.length + 1) * 0.08, 0.8)}
+        >
+          <NavLink label="Política de Privacidade" href={"/politica-de-privacidade"} />
+          <NavLink label="Termos de Uso" href={"/termos-de-uso"} />
+        </m.div>
       </nav>
     </header>
   )

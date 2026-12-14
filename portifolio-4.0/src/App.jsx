@@ -1,7 +1,11 @@
 import { domAnimation, LazyMotion } from 'motion/react'
-import { DEFAULT_MOTION, DEFAULT_SPLASH, MayckonContext, EMPTY_LETTER } from './context/MayckonContext'
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom'
+import { MayckonContext } from './context/MayckonContext'
 import { HERO_DATA } from './data/MayckonData'
+
+// Páginas e Seções
 import Hero from './pages/Hero/Hero'
+import ProjectDetail from './pages/ProjectDetail/ProjectDetail'
 import Services from './components/sections/Services/Services'
 import About from './components/sections/About/About'
 import Projects from './components/sections/Projects/Projects'
@@ -9,48 +13,47 @@ import Testimonials from './components/sections/Testimonials/Testimonials'
 import FAQ from './components/sections/FAQ/FAQ'
 import Contact from './components/sections/Contact/Contact'
 import Footer from './components/sections/Footer/Footer'
+import PrivacyPolicy from './components/sections/PrivacyPolicy/PrivacyPolicy'
+import TermsOfUse from './components/sections/TermsOfUse/TermsOfUse'
+
+// Layout padrão para compartilhar elementos persistentes (ex: Footer)
+function RootLayout() {
+  return (
+    <>
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+// O router deve ser declarado FORA do componente App
+const router = createBrowserRouter([
+  {
+    element: <RootLayout />,
+    children: [
+      { path: '/', Component: Hero },
+      { path: '/servicos', Component: Services },
+      { path: '/sobre', Component: About },
+      { path: '/projetos', Component: Projects },
+      { path: '/projeto/:slug', Component: ProjectDetail },
+      { path: '/feedbacks', Component: Testimonials },
+      { path: '/faq', Component: FAQ },
+      { path: '/contato', Component: Contact },
+      { path: '/termos-de-uso', Component: TermsOfUse },
+      { path: '/politica-de-privacidade', Component: PrivacyPolicy },
+    ],
+  },
+])
 
 export function App() {
-  const value = {
-    ...HERO_DATA,
-    BRAND: HERO_DATA.brand,
-    NAV_LINKS: HERO_DATA.navLinks,
-    NAV_CTA: HERO_DATA.navCta,
-    NAV_STATUS: HERO_DATA.navStatus,
-    NAME: HERO_DATA.name,
-    INTRO: HERO_DATA.intro,
-    IMAGES: { portrait: HERO_DATA.portrait },
-    BOOKS: HERO_DATA.books,
-    BOOK_CARD: HERO_DATA.bookCard,
-    LETTER: HERO_DATA.letter ?? EMPTY_LETTER,
-    SOCIAL_LINKS: HERO_DATA.socialLinks,
-    SERVICES: HERO_DATA.services,
-    ABOUT: HERO_DATA.about,
-    PROJECTS: HERO_DATA.projects,
-    TESTIMONIALS: HERO_DATA.testimonials,
-    FAQ: HERO_DATA.faq,
-    CONTACT: HERO_DATA.contact,
-    FOOTER: HERO_DATA.footer,
-    MOTION: DEFAULT_MOTION,
-    SPLASH: DEFAULT_SPLASH,
-    REDUCED: undefined,
-  }
-
   return (
-    <MayckonContext.Provider value={value}>
-      <LazyMotion features={domAnimation}>
-        <main data-slot='elias' className='bg-ea-page w-full'>
-          <Hero />
-          <Services />
-          <About />
-          <Projects />
-          <Testimonials />
-          <FAQ />
-          <Contact />
-          <Footer />
-        </main>
-      </LazyMotion>
-    </MayckonContext.Provider>
+    <LazyMotion features={domAnimation}>
+      <MayckonContext.Provider value={HERO_DATA}>
+        <RouterProvider router={router} />
+      </MayckonContext.Provider>
+    </LazyMotion>
   )
 }
 

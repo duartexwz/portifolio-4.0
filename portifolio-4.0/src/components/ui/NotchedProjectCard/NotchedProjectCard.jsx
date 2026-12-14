@@ -21,10 +21,19 @@ export function NotchedProjectCard({
   accent,
   accentForeground = '#f6f4f0',
   className,
+  onClick,
 }) {
   const tone = monochrome
     ? 'grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0'
     : 'transition-transform duration-500'
+
+  const handleClick = (e) => {
+    if (onClick) {
+      onClick(e)
+      e.preventDefault()
+      return
+    }
+  }
 
   return (
     <a
@@ -35,6 +44,7 @@ export function NotchedProjectCard({
         'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
         className,
       )}
+      onClick={handleClick}
     >
       <div className="relative">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e8e2d9]">

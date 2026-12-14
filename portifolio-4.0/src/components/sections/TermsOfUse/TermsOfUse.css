@@ -1,0 +1,30 @@
+.ea-terms-conditions {
+  max-width: 800px;
+  margin-top: 3rem;
+}
+
+.ea-terms-section {
+  margin-bottom: 2rem;
+}
+
+.ea-terms-section h3 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: var(--color-ea-ink);
+}
+
+.ea-terms-section p {
+  color: var(--color-ea-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.ea-terms-contact {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-ea-muted);
+}
+
+.ea-terms-contact a {
+  color: var(--color-ea-accent);
+}

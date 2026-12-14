@@ -1,5 +1,7 @@
 import { m } from 'motion/react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
+import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import InkButton from '../../ui/InkButton/InkButton'
 import NotchedProjectCard from '../../ui/NotchedProjectCard/NotchedProjectCard'
 import './Projects.css'
@@ -7,6 +9,8 @@ import './Projects.css'
 export function Projects() {
   const { PROJECTS } = useMayckon()
   const reduceMotion = useReduce()
+  const navigate = useNavigate()
+  const location = useLocation()
 
   return (
     <section id="projetos" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="projetos-title">
@@ -40,6 +44,11 @@ export function Projects() {
                 badge={project.category}
                 tags={project.tags}
                 surface="var(--color-ea-page)"
+                onClick={(e) => {
+                  // Navigate to project detail page using hash
+                  navigate(`/projeto/${project.slug}`)
+                  e.preventDefault()
+                }}
               />
             </m.div>
           ))}
