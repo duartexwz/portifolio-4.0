@@ -42,7 +42,7 @@ export const OnScreenContext = createContext(true);
 export const useMayckon = () => {
     const value = useContext(MayckonContext);
     if (!value) throw new Error("Componentes devem estar dentro de <MayckonContext.Provider>");
-    return value; // <-- Faltava retornar o valor aqui
+    return value;
 };
 
 export const useReduce = () => {

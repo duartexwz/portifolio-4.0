@@ -7,6 +7,7 @@ import Navbar from '../../components/layout/Navbar/Navbar'
 import AuthorIntro from '../../components/sections/AuthorIntro/AuthorIntro'
 import TomorrowLetter from '../../components/sections/TomorrowLetter/TomorrowLetter'
 import FeaturedBook from '../../components/sections/FeaturedBook/FeaturedBook'
+import Tecnologias from '../../components/sections/Tecnologias/Tecnologias'
 import InkFilters from '../../components/ui/InkFilters/InkFilters'
 import InkCursor from '../../components/ui/InkCursor/InkCursor'
 import InkSplash from '../../components/ui/InkSplash/InkSplash'
@@ -120,94 +121,98 @@ export const Hero = () => {
   }
 
   return (
-    <section
-      ref={sectionRef}
-      id='top'
-      aria-label={`${NAME.first} ${NAME.last}`}
-      className={`ea-hero bg-ea-page text-ea-ink font-ea-sans relative ${cursorActive ? 'ea-has-cursor' : ''}`}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-    >
-      <InkFilters />
-      {cursorActive && <InkCursor />}
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
+    <>
+      <section
+        ref={sectionRef}
+        id='top'
+        aria-label={`${NAME.first} ${NAME.last}`}
+        className={`ea-hero bg-ea-page text-ea-ink font-ea-sans relative ${cursorActive ? 'ea-has-cursor' : ''}`}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        <InkFilters />
+        {cursorActive && <InkCursor />}
+        {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
-      <IntroContext.Provider value={started}>
-        <Navbar />
+        <IntroContext.Provider value={started}>
+          <Navbar />
 
-        <div className='ea-wrap ea-stage'>
-          <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
-            <div className='ea-figure'>
-              <div className='ea-layer ea-layer-name ea-layer-base'>
-                <h1 className='ea-name font-ea-display font-black uppercase'>
-                  <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
-                  <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
-                    <MaskedWord text={NAME.first} delay={delays.first} from='below' />
-                  </m.span>
-                  <m.span className='ea-name-last text-ea-ink' style={{ x: lastX, y: lastY }}>
-                    <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
-                  </m.span>
-                </h1>
-              </div>
-
-              {spotActive && (
-                <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
-                  <div className='ea-name font-ea-display font-black uppercase'>
-                    <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
-                      {NAME.first}
+          <div className='ea-wrap ea-stage'>
+            <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
+              <div className='ea-figure'>
+                <div className='ea-layer ea-layer-name ea-layer-base'>
+                  <h1 className='ea-name font-ea-display font-black uppercase'>
+                    <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
+                    <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
+                      <MaskedWord text={NAME.first} delay={delays.first} from='below' />
                     </m.span>
-                    <m.span className='ea-name-last ea-ink-last' style={{ x: lastX, y: lastY }}>
-                      {NAME.last}
+                    <m.span className='ea-name-last text-ea-ink' style={{ x: lastX, y: lastY }}>
+                      <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
                     </m.span>
-                  </div>
+                  </h1>
                 </div>
-              )}
 
-              <div className='ea-layer ea-layer-portrait ea-layer-base'>
-                {IMAGES.portrait && (
-                  <m.img
-                    src={IMAGES.portrait.src}
-                    alt={IMAGES.portrait.alt}
-                    width={IMAGES.portrait.width}
-                    height={IMAGES.portrait.height}
-                    fetchPriority='high'
-                    decoding='async'
-                    className='ea-portrait origin-bottom'
-                    style={{ x: portraitX }}
-                    initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
-                    animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
-                    transition={reveal(reduceMotion, delays.portrait, 1.3)}
-                  />
+                {spotActive && (
+                  <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
+                    <div className='ea-name font-ea-display font-black uppercase'>
+                      <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
+                        {NAME.first}
+                      </m.span>
+                      <m.span className='ea-name-last ea-ink-last' style={{ x: lastX, y: lastY }}>
+                        {NAME.last}
+                      </m.span>
+                    </div>
+                  </div>
+                )}
+
+                <div className='ea-layer ea-layer-portrait ea-layer-base'>
+                  {IMAGES.portrait && (
+                    <m.img
+                      src={IMAGES.portrait.src}
+                      alt={IMAGES.portrait.alt}
+                      width={IMAGES.portrait.width}
+                      height={IMAGES.portrait.height}
+                      fetchPriority='high'
+                      decoding='async'
+                      className='ea-portrait origin-bottom'
+                      style={{ x: portraitX }}
+                      initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
+                      animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
+                      transition={reveal(reduceMotion, delays.portrait, 1.3)}
+                    />
+                  )}
+                </div>
+
+                {spotActive && IMAGES.portrait && (
+                  <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
+                    <m.img
+                      src={IMAGES.portrait.src}
+                      alt=''
+                      width={IMAGES.portrait.width}
+                      height={IMAGES.portrait.height}
+                      decoding='async'
+                      className='ea-portrait ea-ink-portrait'
+                      style={{ x: portraitX }}
+                    />
+                  </div>
                 )}
               </div>
 
-              {spotActive && IMAGES.portrait && (
-                <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
-                  <m.img
-                    src={IMAGES.portrait.src}
-                    alt=''
-                    width={IMAGES.portrait.width}
-                    height={IMAGES.portrait.height}
-                    decoding='async'
-                    className='ea-portrait ea-ink-portrait'
-                    style={{ x: portraitX }}
-                  />
-                </div>
-              )}
-            </div>
+              <AuthorIntro />
 
-            <AuthorIntro />
+              <OnScreenContext.Provider value={onScreen}>
+                {letter?.messages?.length > 0 && <TomorrowLetter />}
+                {BOOKS?.length > 0 && <FeaturedBook />}
+              </OnScreenContext.Provider>
 
-            <OnScreenContext.Provider value={onScreen}>
-              {letter?.messages?.length > 0 && <TomorrowLetter />}
-              {BOOKS?.length > 0 && <FeaturedBook />}
-            </OnScreenContext.Provider>
+              <SocialLinks />
+            </m.div>
+          </div>
+        </IntroContext.Provider>
+      </section>
 
-            <SocialLinks />
-          </m.div>
-        </div>
-      </IntroContext.Provider>
-    </section>
+      <Tecnologias />
+    </>
   )
 }
 

@@ -1,4 +1,3 @@
-// Navbar.jsx
 import { m } from 'motion/react'
 import { reveal, useMayckon, useIntroStarted, useReduce } from '../../../context/MayckonContext'
 import InkButton from '../../ui/InkButton/InkButton'
@@ -62,7 +61,7 @@ export const Navbar = () => {
         >
           <span aria-hidden className='ea-nav-status-dot' />
           {NAV_STATUS.label}
-          <span aria-hidden className='text-ea-accent'>·</span>
+          <span aria-hidden className='text-ea-accent'>•</span>
           <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
         </m.p>
 

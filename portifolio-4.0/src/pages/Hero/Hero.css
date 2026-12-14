@@ -1,15 +1,9 @@
 /* Hero.css */
 .ea-hero {
-  --ea-gutter: 16px;
-  --ea-nav-h: 64px;
-  --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
   container-type: inline-size;
   min-height: 100svh;
   overflow: clip;
 }
-
-@media (min-width: 640px) { .ea-hero { --ea-gutter: 24px; } }
-@media (min-width: 1024px) { .ea-hero { --ea-gutter: 40px; } }
 
 .ea-stage { padding-block: 12px 40px; }
 .ea-canvas {

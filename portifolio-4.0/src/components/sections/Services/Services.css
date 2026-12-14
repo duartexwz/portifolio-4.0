@@ -1,0 +1,85 @@
+.ea-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.ea-service-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 28px;
+  border: 1px solid rgb(23 20 18 / 0.12);
+  background: #fbf9f6;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s, background-color 0.35s;
+}
+.ea-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(23 20 18 / 0.35);
+  background: #fff;
+}
+.ea-service-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: auto;
+  padding-bottom: 32px;
+}
+.ea-service-num {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--color-ea-accent);
+}
+.ea-service-arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgb(23 20 18 / 0.16);
+  color: var(--color-ea-ink);
+  transition: transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.ea-service-arrow svg { width: 16px; height: 16px; }
+.ea-service-card:hover .ea-service-arrow,
+.ea-service-card:focus-visible .ea-service-arrow {
+  transform: translate(2px, -2px);
+  background: var(--color-ea-accent);
+  border-color: var(--color-ea-accent);
+  color: var(--color-ea-page);
+}
+.ea-service-card:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+}
+.ea-service-title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.ea-service-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-ea-muted);
+}
+.ea-service-link {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ea-ink);
+}
+
+@media (max-width: 1100px) {
+  .ea-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ea-services-grid { grid-template-columns: 1fr; }
+  .ea-service-card { min-height: 0; padding: 24px; }
+}

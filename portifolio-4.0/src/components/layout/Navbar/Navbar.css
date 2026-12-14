@@ -88,18 +88,6 @@
   }
 }
 
-.ea-nav-link {
-  font-size: clamp(11px, 3vw, 12px);
-  letter-spacing: 0.05em;
-}
-.ea-nav-link[aria-current="page"]::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 @media (min-width: 640px) {
   .ea-nav {
     --ea-nav-u: calc(100cqw / 1280);
@@ -107,7 +95,7 @@
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "left logo right";
     justify-content: normal;
-    height: 64px;
+    min-height: var(--ea-nav-h);
     padding-block: 0;
   }
   .ea-nav-logo {

@@ -1,0 +1,96 @@
+.ea-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+}
+.ea-about-image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-ea-paper);
+}
+.ea-about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(100%);
+  transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.5s;
+}
+.ea-about-image-wrap:hover .ea-about-image {
+  transform: scale(1.02);
+  filter: grayscale(0%);
+}
+.ea-about-content {
+  padding-top: 8px;
+}
+.ea-about-desc {
+  max-width: 100%;
+}
+.ea-about-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid rgb(23 20 18 / 0.1);
+}
+.ea-about-detail dt {
+  font-family: var(--font-ea-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ea-muted);
+  margin-bottom: 6px;
+}
+.ea-about-detail dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ea-ink);
+  word-break: break-word;
+}
+.ea-about-detail-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(23 20 18 / 0.25);
+  text-underline-offset: 3px;
+}
+.ea-about-detail-link:hover {
+  text-decoration-color: var(--color-ea-accent);
+}
+.ea-about-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.ea-about-cv {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ea-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(23 20 18 / 0.3);
+  padding-bottom: 2px;
+}
+.ea-about-cv:hover {
+  border-bottom-color: var(--color-ea-accent);
+  color: var(--color-ea-accent);
+}
+
+@media (max-width: 960px) {
+  .ea-about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ea-about-image-wrap { max-width: 560px; }
+}
+@media (max-width: 640px) {
+  .ea-about-details { grid-template-columns: 1fr; gap: 18px; }
+}

@@ -1,6 +1,6 @@
 /* FeaturedBook.css */
-.ea-book { grid-area: book; }
-.ea-book-frame { position: relative; aspect-ratio: 324 / 207; border-radius: 10px; background: var(--color-ea-paper); container-type: size; }
+.ea-book { grid-area: book; min-width: 0; }
+.ea-book-frame { position: relative; aspect-ratio: 324 / 207; border-radius: 10px; background: var(--color-ea-paper); container-type: size; overflow: hidden; }
 .ea-book-caption { margin-top: 12px; }
 .ea-book-arrow .ea-cta-mark { --ea-cta-mark: clamp(22px, 28 * var(--ea-u, 1px), 28px); }
 

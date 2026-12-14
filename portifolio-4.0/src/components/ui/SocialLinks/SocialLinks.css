@@ -1,5 +1,5 @@
 /* SocialLinks.css */
-.ea-socials { grid-area: socials; }
+.ea-socials { grid-area: socials; min-width: 0; }
 .ea-link { position: relative; }
 
 @media (hover: hover) {

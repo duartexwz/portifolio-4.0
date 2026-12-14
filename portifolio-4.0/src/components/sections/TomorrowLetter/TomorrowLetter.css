@@ -1,5 +1,5 @@
 /* TomorrowLetter.css */
-.ea-pad { grid-area: pad; position: relative; }
+.ea-pad { grid-area: pad; position: relative; min-width: 0; }
 .ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 380px; }
 .ea-letter-sheet, .ea-letter-envelope-view { position: relative; display: flex; flex: 1; flex-direction: column; }
 
