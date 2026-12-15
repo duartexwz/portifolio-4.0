@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/projetos/:path*", "destination": "/projetos" },
+    { "source": "/projeto/:path*", "destination": "/projeto" },
+    { "source": "/feedbacks", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
