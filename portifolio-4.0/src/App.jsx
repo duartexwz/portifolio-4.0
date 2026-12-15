@@ -15,6 +15,7 @@ import TermsOfUse from "./components/sections/TermsOfUse/TermsOfUse";
 import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 import Feedbacks from "./pages/Feedbacks/Feedbacks";
 import LegalConsentModal from "./components/ui/LegalConsentModal/LegalConsentModal";
+import { Analytics } from "@vercel/analytics/react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 export function App() {
@@ -44,6 +45,7 @@ export function App() {
 
   return (
     <MayckonContext.Provider value={value}>
+      <Analytics />
       <LazyMotion features={domAnimation}>
         <LegalConsentModal />
         <Router>
