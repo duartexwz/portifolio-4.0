@@ -22,7 +22,7 @@ export function ContactForm() {
     const telefone = formData.get('telefone') || ''
     const mensagem = formData.get('mensagem') || ''
 
-    const textoMensagem = `Olá Mayckon! Gostaria de solicitar um orçamento.\n\nNome: ${nome}\nE-mail: ${email}\nTipo de projeto: ${tipoProjeto}\nTelefone: ${telefone}\nMensagem: ${mensagem}`
+    const textoMensagem = `Olá Mayckon, estava dando uma olhada no seu portifólio e gostaria de fazer um orçamento.\n\nNome: ${nome}\nE-mail: ${email}\nTipo de projeto: ${tipoProjeto}\nTelefone: ${telefone}\nMensagem: ${mensagem}`
 
     const url = `https://wa.me/5561984092729?text=${encodeURIComponent(textoMensagem)}`
     window.open(url, '_blank')

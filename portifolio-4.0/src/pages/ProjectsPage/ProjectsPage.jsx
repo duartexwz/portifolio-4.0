@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <div className="ea-projects-grid">
+        <div className="ea-projects-grid gap-7 leading-6">
           {projects.map((project, index) => (
             <m.div
               key={project.slug}

@@ -201,5 +201,89 @@
     "links": {"producao": "https://landingpage-portifolio.vercel.app/","repositorio": "https://github.com/duartexwz/landing-page","figma": ""},
     "destaque": true,
     "principal": false
+  },
+  {
+    "id": 8,
+    "slug": "stratum-net",
+    "title": "StratumNet — Infraestrutura de Redes e Tecnologia",
+    "subtitulo": "Site Institucional e Captação de Orçamentos Técnicos",
+    "categoria": "Websites",
+    "image": "/stratum-net/hero.png",
+    "imagens": ["/projetos/stratum-net/hero.png"],
+    "resumo": "Plataforma web institucional da StratumNet para apresentação de serviços de cabeamento estruturado, redes Wi-Fi corporativas, CFTV IP/NVR e suporte técnico de TI, com fluxo direto de solicitação de orçamento.",
+    "cliente": "StratumNet",
+    "ano": "2026",
+    "duracao": "3 semanas",
+    "papel": "UI/UX & Desenvolvimento Front-end",
+    "status": "Em produção",
+    "plataforma": "Web Responsivo",
+    "metodologia": "Design Editorial & Entrega Ágil",
+    "tecnologias": ["React", "Vite", "TypeScript", "Tailwind CSS", "CSS3", "Vercel"],
+    "problema": {
+      "descricao": "A operação precisava de uma presença digital profissional para apresentar o portfólio de serviços físicos de rede e segurança eletrônica e converter visitas em pedidos de visita técnica.",
+      "pontosDor": [
+        "Ausência de vitrine digital estruturada para serviços técnicos de rede e CFTV",
+        "Dificuldade em qualificar demandas comerciais antes do primeiro contato",
+        "Necessidade de transmitir credibilidade técnica para empresas e residências"
+      ]
+    },
+    "solucao": {
+      "descricao": "Desenvolvi um site institucional responsivo em React e Vite com identidade visual técnica, catálogo claro de soluções de infraestrutura, política de privacidade e canais diretos de atendimento comercial.",
+      "entregas": [
+        "Apresentação estruturada dos serviços de cabeamento estruturado, Wi-Fi, CFTV IP/NVR e suporte técnico",
+        "Fluxo otimizado para solicitação de orçamentos e agendamento de avaliação técnica",
+        "Gestão de consentimento de cookies (LGPD) e página de política de privacidade",
+        "Interface responsiva de alta performance hospedada na Vercel"
+      ]
+    },
+    "links": {
+      "producao": "https://stratum-net.vercel.app",
+      "repositorio": "https://github.com/duartexwz/stratum-net",
+      "figma": ""
+    },
+    "destaque": true,
+    "principal": false
+  },
+  {
+    "id": 9,
+    "slug": "portifolio-3-0",
+    "title": "Portfólio Profissional 3.0 — MayckonDev",
+    "subtitulo": "Plataforma Pessoal Interativa com Depoimentos em Tempo Real",
+    "categoria": "Websites",
+    "image": "/portifolio-3.0/hero.png",
+    "imagens": ["/projetos/portifolio-3.0/hero.png"],
+    "resumo": "Terceira geração do portfólio profissional de Mayckon Duarte, desenvolvida em React com animações fluidas, vitrine detalhada de projetos, sistema de feedbacks de clientes integrado ao Supabase e SEO otimizado.",
+    "cliente": "Mayckon Duarte",
+    "ano": "2026",
+    "duracao": "1 mês",
+    "papel": "UI/UX & Desenvolvimento Full Stack",
+    "status": "Em produção",
+    "plataforma": "Web Responsivo",
+    "metodologia": "Arquitetura Componentizada & SEO Técnico",
+    "tecnologias": ["React", "Vite", "React Router", "Motion", "Supabase", "CSS3", "Vercel"],
+    "problema": {
+      "descricao": "Com o crescimento do portfólio de sistemas full stack e clientes reais, a versão estática anterior limitava a navegação por rotas, a prova social dinâmica e a indexação orgânica nos mecanismos de busca.",
+      "pontosDor": [
+        "Necessidade de navegação dedicada para estudos de caso e feedbacks de clientes",
+        "Ausência de coleta e exibição dinâmica de avaliações reais",
+        "Limitações de SEO técnico e apresentação visual frente ao novo posicionamento profissional"
+      ]
+    },
+    "solucao": {
+      "descricao": "Reconstruí o portfólio em React com roteamento dedicado, transições com Motion, integração ao Supabase para envio e exibição de depoimentos em tempo real e otimizações completas para Google Search Console.",
+      "entregas": [
+        "Interface moderna com paleta contrastante, animações suaves e responsividade completa",
+        "Vitrine de projetos com filtros, páginas detalhadas de estudo de caso e links de produção/repositório",
+        "Seção de feedbacks com envio e persistência em tempo real via Supabase",
+        "Otimização de SEO técnico, sitemap e indexação orgânica na Vercel"
+      ]
+    },
+    "links": {
+      "producao": "https://portifolio-3.vercel.app",
+      "repositorio": "https://github.com/duartexwz/portifolio-3.0",
+      "figma": ""
+    },
+    "destaque": true,
+    "principal": false
   }
 ]

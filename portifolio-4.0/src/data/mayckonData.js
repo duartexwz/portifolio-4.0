@@ -214,7 +214,7 @@ export const HERO_DATA = {
     description:
       "Conte sobre sua ideia e eu te ajudo a transformar em um produto digital rápido, seguro e bem acabado.",
     email: "mayckonkennedy877@gmail.com",
-    whatsapp: "https://wa.me/5561984092729?text=Ol%C3%A1%20Mayckon!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
+    whatsapp: "https://wa.me/5561984092729?text=Ol%C3%A1%20Mayckon%2C%20estava%20dando%20uma%20olhada%20no%20seu%20portif%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento",
     whatsappLabel: "Chamar no WhatsApp",
     emailLabel: "Enviar e-mail",
   },

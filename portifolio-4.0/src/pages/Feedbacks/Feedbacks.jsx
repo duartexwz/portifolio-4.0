@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/layout/Navbar/Navbar';
 import InkButton from '../../components/ui/InkButton/InkButton';
 import Feedback from '../../components/sections/Feedback/Feedback';
+import FeedbackForm from '../../components/sections/Feedback/FeedbackForm';
 
 export function Feedbacks() {
   const navigate = useNavigate()
@@ -15,6 +16,7 @@ export function Feedbacks() {
         </InkButton>
       </div>
       <Feedback limit={3} showAll={true} />
+      <FeedbackForm />
     </>
   );
 }
