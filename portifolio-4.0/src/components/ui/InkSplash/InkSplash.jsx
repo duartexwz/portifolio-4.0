@@ -88,19 +88,19 @@ export const InkSplash = ({ onOpen }) => {
           </defs>
 
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
-            <text x={500} y={205} fontSize={195} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
+            <text x={500} y={205} fontSize={130} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
               {name.first.toUpperCase()}
             </text>
-            <text x={500} y={375} fontSize={175} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
+            <text x={500} y={340} fontSize={115} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
               {name.last.toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
-            <text x={500} y={205} fontSize={195} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
+            <text x={500} y={205} fontSize={130} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
               {name.first.toUpperCase()}
             </text>
-            <text x={500} y={375} fontSize={175} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
+            <text x={500} y={340} fontSize={115} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
               {name.last.toUpperCase()}
             </text>
           </g>

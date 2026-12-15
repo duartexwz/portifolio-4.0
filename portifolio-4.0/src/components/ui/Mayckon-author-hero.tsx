@@ -827,19 +827,19 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
           {/* Outlines come from the letters' silhouettes, so overlapping shapes inside a letter never show */}
           <g clipPath={`url(#${wipeId})`} filter="url(#ea-ink-outline)" textAnchor="middle">
-            <text x={500} y={255} fontSize={300} letterSpacing="0.02em" fill="var(--color-ea-accent)">
+            <text x={500} y={255} fontSize={220} letterSpacing="0.02em" fill="var(--color-ea-accent)">
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing="0.02em" fill="var(--color-ea-page)">
+            <text x={500} y={424} fontSize={150} letterSpacing="0.02em" fill="var(--color-ea-page)">
               {NAME.last.toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor="middle">
-            <text x={500} y={255} fontSize={300} letterSpacing="0.02em" fill="var(--color-ea-accent)">
+            <text x={500} y={255} fontSize={220} letterSpacing="0.02em" fill="var(--color-ea-accent)">
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing="0.02em" fill="var(--color-ea-page)">
+            <text x={500} y={424} fontSize={150} letterSpacing="0.02em" fill="var(--color-ea-page)">
               {NAME.last.toUpperCase()}
             </text>
           </g>
