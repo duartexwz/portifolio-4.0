@@ -26,7 +26,7 @@ export function Contact() {
           </div>
 
           <div className="ea-contact-actions">
-            <InkButton label={CONTACT.whatsappLabel} href={CONTACT.whatsapp} icon="up-right" />
+            <InkButton label={CONTACT.whatsappLabel} href={CONTACT.whatsapp} icon="up-right" target="_blank" />
             <a className="ea-contact-email" href={`mailto:${CONTACT.email}`}>
               <MailIcon aria-hidden strokeWidth={1.6} />
               <span>{CONTACT.emailLabel}</span>

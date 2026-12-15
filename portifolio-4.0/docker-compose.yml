@@ -1,0 +1,61 @@
+# =============================================================================
+# Docker Compose - Portifolio 4.0 (React + Vite)
+# =============================================================================
+# Serviços disponíveis:
+#   - app     : Produção (Nginx serve os arquivos estáticos do build)
+#   - dev     : Desenvolvimento (Vite com hot reload)
+#
+# Comandos úteis:
+#   docker compose up -d app          # Inicia em produção
+#   docker compose up -d dev          # Inicia em desenvolvimento
+#   docker compose down               # Para e remove containers
+#   docker compose build              # Recria as imagens
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Produção: servidor Nginx com o build estático da aplicação
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+        - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+        - VITE_GA_MEASUREMENT_ID=${VITE_GA_MEASUREMENT_ID}
+    container_name: portifolio-app
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # Desenvolvimento: Vite dev server com hot reload
+  # ---------------------------------------------------------------------------
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    container_name: portifolio-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Monta o código-fonte para refletir alterações em tempo real
+      - .:/app
+      # Evita que o node_modules do container sobrescreva o local e vice-versa
+      - /app/node_modules
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+      - VITE_GA_MEASUREMENT_ID=${VITE_GA_MEASUREMENT_ID}
+      - HOST=0.0.0.0
+    command: sh -c "npm ci && npm run dev -- --host"
+    restart: unless-stopped

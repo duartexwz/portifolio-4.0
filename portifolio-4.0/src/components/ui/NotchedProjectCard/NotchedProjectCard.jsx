@@ -123,10 +123,10 @@ export function NotchedProjectCard({
         </span>
       </div>
 
-      <h3 className="ea-project-title font-ea-display mt-5">{title}</h3>
-      {description && <p className="ea-project-desc mt-3">{description}</p>}
+      <h3 className="ea-project-title font-ea-display mt-6">{title}</h3>
+      {description && <p className="ea-project-desc mt-4">{description}</p>}
       {tags.length > 0 && (
-        <ul className="ea-project-tags mt-4">
+        <ul className="ea-project-tags mt-5">
           {tags.map((t, i) => (
             <li key={`${t}-${i}`} className="ea-project-tag">
               {t}

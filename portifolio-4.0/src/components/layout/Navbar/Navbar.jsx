@@ -88,7 +88,7 @@ export const Navbar = () => {
           animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
         >
-          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
+          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' target='_blank' />}
         </m.div>
 
         <m.div

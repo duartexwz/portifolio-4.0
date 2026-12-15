@@ -29,7 +29,10 @@ export const HERO_DATA = {
       { label: "Feedback", href: "#feedback" },
     ],
   },
-  navCta: { label: "Contato", href: "#contato" },
+  navCta: {
+    label: "Contato",
+    href: "https://wa.me/5561984092729?text=Ol%C3%A1%20Mayckon!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20entrar%20em%20contato.%20Gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os%20e%20solicitar%20um%20or%C3%A7amento.",
+  },
   name: { first: "Mayckon", last: "Duarte" },
   intro: {
     roles: ["Engenheiro de Software", "Desenvolvedor Full Stack"],
