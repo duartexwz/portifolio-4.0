@@ -154,6 +154,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
+    margin-right: clamp(20px, 2.5vw, 32px);
   }
   .ea-nav-status-dot {
     position: relative;

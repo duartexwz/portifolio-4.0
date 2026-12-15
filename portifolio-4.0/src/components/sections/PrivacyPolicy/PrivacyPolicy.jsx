@@ -1,10 +1,6 @@
-import { m } from 'motion/react'
-import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
 import './PrivacyPolicy.css'
 
 export default function PrivacyPolicy() {
-  const { REDUCED } = useMayckon()
-  const reduceMotion = useReduce()
 
   const privacyPolicy = {
     title: "Política de Privacidade",

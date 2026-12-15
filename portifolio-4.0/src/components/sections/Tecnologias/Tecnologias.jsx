@@ -5,7 +5,11 @@ import './Tecnologias.css'
 
 export function Tecnologias() {
   return (
-    <section id="tecnologias" className="tecnologias-section bg-ea-page text-ea-ink" aria-labelledby="tecnologias-title">
+    <section
+      id="tecnologias"
+      className="tecnologias-section bg-ea-page text-ea-ink flex w-full flex-col items-start"
+      aria-labelledby="tecnologias-title"
+    >
       <TecnologiasHeader
         eyebrow={TECNOLOGIAS_SECTION.eyebrow}
         title={TECNOLOGIAS_SECTION.title}
@@ -27,5 +31,3 @@ export function Tecnologias() {
     </section>
   )
 }
-
-export default Tecnologias

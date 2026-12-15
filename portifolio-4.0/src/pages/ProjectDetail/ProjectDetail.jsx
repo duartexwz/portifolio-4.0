@@ -1,32 +1,35 @@
-import { m } from 'motion/react'
-import { useLocation, useParams } from 'react-router-dom'
-import { useMayckon } from '../../context/MayckonContext'
+import { useParams, Link } from 'react-router-dom'
 import './ProjectDetail.css'
+import projetosData from '../../data/projetos.json'
+import Navbar from "../../components/layout/Navbar/Navbar"
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const location = useLocation()
-  const { projects } = useMayckon()
 
-  // Find project by slug from the projects data
-  const projectData = projects.items.find((p) => p.slug === slug)
+  // Find project by slug from the projetos.json data
+  const projectData = projetosData.find((p) => p.slug === slug)
 
   if (!projectData) {
     return (
-      <div className="min-h-screen bg-ea-page text-ea-ink p-8">
+      <div className="min-h-screen bg-ea-page text-ea-ink p-8 flex flex-col items-center justify-center">
         <h2 className="text-2xl font-bold mb-4">Projeto não encontrado</h2>
-        <p className="text-ea-muted">O projeto solicitado não existe.</p>
-        <a href="#projetos" className="ink-button inline-block px-6 py-3 text-ea-ink font-medium rounded-md transition-colors hover:bg-ea-accent">Voltar aos projetos</a>
+        <p className="text-ea-muted mb-6">O projeto solicitado não existe.</p>
+        <Link
+          to="/projetos"
+          className="ink-button inline-block px-6 py-3 text-ea-ink font-medium rounded-md transition-colors hover:bg-ea-accent"
+        >
+          Voltar aos projetos
+        </Link>
       </div>
     )
   }
 
   return (
-    <section className="min-h-screen bg-ea-page text-ea-ink">
+    <>
+      <Navbar />
+      <section className="min-h-screen bg-ea-page text-ea-ink">
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="mb-8">
-          <a href="#projetos" className="ink-button inline-block px-6 py-3 text-ea-ink font-medium rounded-md transition-colors mb-4">← Voltar ao portfólio</a>
-          <a href="#projetos" className="text-ea-accent underline hover:text-ea-ink transition-colors">Voltar ao portfólio</a>
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -199,5 +202,6 @@ export default function ProjectDetail() {
         </div>
       </div>
     </section>
+    </>
   )
 }

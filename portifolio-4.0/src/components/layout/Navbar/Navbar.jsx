@@ -1,12 +1,16 @@
 import { m } from 'motion/react'
+import { Link } from 'react-router-dom'
 import { reveal, useMayckon, useIntroStarted, useReduce } from '../../../context/MayckonContext'
 import InkButton from '../../ui/InkButton/InkButton'
 import './Navbar.css'
+
+const isInternalRoute = (href) => !href.startsWith('#') && !href.startsWith('http')
 
 const NavLink = ({ label, href, active = false, step }) => {
   const { MOTION } = useMayckon()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
+  const Comp = isInternalRoute(href) ? Link : 'a'
 
   return (
     <m.li
@@ -14,8 +18,9 @@ const NavLink = ({ label, href, active = false, step }) => {
       animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + step * 0.08, 0.8)}
     >
-      <a
-        href={href}
+      <Comp
+        to={isInternalRoute(href) ? href : undefined}
+        href={isInternalRoute(href) ? undefined : href}
         aria-current={active ? 'page' : undefined}
         className={`ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase ${
           active ? 'text-ea-accent' : 'text-ea-ink'
@@ -25,7 +30,7 @@ const NavLink = ({ label, href, active = false, step }) => {
           <span>{label}</span>
           <span aria-hidden>{label}</span>
         </span>
-      </a>
+      </Comp>
     </m.li>
   )
 }
@@ -39,8 +44,8 @@ export const Navbar = () => {
   return (
     <header className='ea-wrap'>
       <nav aria-label='Main' className='ea-nav'>
-        <a
-          href={BRAND.href}
+        <Link
+          to="/"
           className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
         >
           <m.span
@@ -51,7 +56,7 @@ export const Navbar = () => {
           >
             {BRAND.name}
           </m.span>
-        </a>
+        </Link>
 
         <m.p
           className='ea-nav-status'

@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
 import InkButton from '../../ui/InkButton/InkButton'
+import Navbar from '../../../components/layout/Navbar/Navbar'
 import './About.css'
 
 export function About() {
@@ -8,7 +9,8 @@ export function About() {
   const reduceMotion = useReduce()
 
   return (
-    <section id="sobre" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="sobre-title">
+    <>
+      <section id="sobre" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="sobre-title">
       <div className="ea-wrap ea-about-grid">
         <m.div
           className="ea-about-media"
@@ -63,6 +65,7 @@ export function About() {
         </m.div>
       </div>
     </section>
+    </>
   )
 }
 

@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
+import Navbar from '../../../components/layout/Navbar/Navbar'
 import './Services.css'
 
 export function Services() {
@@ -8,7 +9,8 @@ export function Services() {
   const reduceMotion = useReduce()
 
   return (
-    <section id="servicos" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="servicos-title">
+    <>
+      <section id="servicos" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="servicos-title">
       <div className="ea-wrap">
         <div className="ea-section-head">
           <p className="ea-eyebrow">{SERVICES.eyebrow}</p>
@@ -43,6 +45,7 @@ export function Services() {
         </div>
       </div>
     </section>
+    </>
   )
 }
 

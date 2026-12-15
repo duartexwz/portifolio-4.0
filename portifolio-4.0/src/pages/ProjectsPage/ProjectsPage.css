@@ -1,0 +1,63 @@
+.ea-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+  align-items: start;
+}
+
+.ea-project-media-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ea-ink);
+  background: rgb(246 244 240 / 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 0 0 20px 0;
+}
+
+.ea-project-title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--color-ea-ink);
+}
+
+.ea-project-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-ea-muted);
+  max-width: 40rem;
+}
+
+.ea-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ea-project-tag {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-ea-muted);
+  background: #efe9df;
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .ea-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

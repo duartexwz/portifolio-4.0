@@ -1,0 +1,14 @@
+[
+  {
+    "pergunta": "Quais serviços de desenvolvimento web você oferece?",
+    "resposta": "Crio sites institucionais, landing pages de alta conversão, sistemas web sob medida, APIs, painéis administrativos e automações em Python."
+  },
+  {
+    "pergunta": "Quanto tempo leva para criar um site ou sistema web?",
+    "resposta": "O prazo varia com o escopo. Uma landing page costuma ficar pronta em 1 a 2 semanas; um site institucional leva de 2 a 3 semanas."
+  },
+  {
+    "pergunta": "Quais tecnologias você utiliza no desenvolvimento?",
+    "resposta": "Trabalho principalmente com Python, FastAPI, PostgreSQL e Docker no back-end, e React, JavaScript, TypeScript, HTML e CSS no front-end."
+  }
+]

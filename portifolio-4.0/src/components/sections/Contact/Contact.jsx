@@ -2,6 +2,7 @@ import { m } from 'motion/react'
 import { MailIcon, MessageCircleIcon } from 'lucide-react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
 import InkButton from '../../ui/InkButton/InkButton'
+import ContactForm from './ContactForm'
 import './Contact.css'
 
 export function Contact() {
@@ -48,6 +49,8 @@ export function Contact() {
             </p>
           </div>
         </m.div>
+
+        <ContactForm />
       </div>
     </section>
   )

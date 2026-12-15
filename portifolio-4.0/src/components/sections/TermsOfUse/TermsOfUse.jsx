@@ -1,10 +1,6 @@
-import { m } from 'motion/react'
-import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
 import './TermsOfUse.css'
 
 export default function TermsOfUse() {
-  const { REDUCED } = useMayckon()
-  const reduceMotion = useReduce()
 
   const termsOfUse = {
     title: "Termos de Uso",

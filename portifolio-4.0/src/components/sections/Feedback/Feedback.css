@@ -1,0 +1,129 @@
+/* Feedback section */
+.ea-feedbacks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.ea-feedback-card {
+  background: #fff;
+  border: 1px solid rgb(23 20 18 / 0.08);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.ea-feedback-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.06);
+  border-color: color-mix(in oklab, #ff4829 35%, transparent);
+}
+
+.ea-feedback-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.ea-feedback-star {
+  font-size: 16px;
+  color: #e5e7eb;
+}
+
+.ea-feedback-star-filled {
+  color: #ff4829;
+}
+
+.ea-feedback-quote {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-ea-muted);
+  margin: 0;
+}
+
+.ea-feedback-author {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ea-feedback-author strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ea-ink);
+}
+
+.ea-feedback-role {
+  font-size: 12px;
+  color: var(--color-ea-muted);
+}
+
+.ea-feedback-project {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ff4829;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.ea-feedback-cta {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.ea-btn-ver-mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ea-ink);
+  padding: 10px 20px;
+  border: 1px solid rgb(23 20 18 / 0.16);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ea-btn-ver-mais:hover {
+  border-color: #ff4829;
+  color: #ff4829;
+  background: color-mix(in oklab, #ff4829 8%, transparent);
+}
+
+.ea-btn-ver-mais span {
+  font-size: 14px;
+}
+
+/* Skeleton loading */
+.ea-feedbacks-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ea-feedback-skeleton {
+  height: 160px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #efe9df 25%, #f6f4f0 50%, #efe9df 75%);
+  background-size: 200% 100%;
+  animation: ea-skeleton 1.5s infinite;
+}
+
+@keyframes ea-skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 640px) {
+  .ea-feedbacks-grid {
+    grid-template-columns: 1fr;
+  }
+}

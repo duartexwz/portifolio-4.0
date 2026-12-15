@@ -13,7 +13,8 @@ const OPEN_SPRING = { stiffness: 90, damping: 17, mass: 0.9 }
 const REST = { rotateY: -24, rotateX: 6 }
 
 export const FeaturedBook = () => {
-  const { BOOK_CARD, BOOKS, MOTION, name } = useMayckon()
+  const { BOOK_CARD, BOOKS, MOTION, name: nameFromContext } = useMayckon()
+  const name = nameFromContext || { first: 'Mayckon', last: 'Duarte' }
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const [cycled, setCycled] = useState(false)

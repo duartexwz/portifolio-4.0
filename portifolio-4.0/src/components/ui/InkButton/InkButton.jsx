@@ -24,7 +24,7 @@ export const InkButton = ({ label, icon = "right", href, disabled = false,  onCl
     }
 
     return (
-        <button type="button" className={classes} disabled={disabled} onCLick={onClick}>
+        <button type="button" className={classes} disabled={disabled} onClick={onClick}>
             {content}
         </button>
     )

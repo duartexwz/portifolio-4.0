@@ -1,19 +1,19 @@
 import { m } from 'motion/react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
 import { useNavigate } from 'react-router-dom'
-import { useState } from 'react'
 import InkButton from '../../ui/InkButton/InkButton'
 import NotchedProjectCard from '../../ui/NotchedProjectCard/NotchedProjectCard'
+import Navbar from '../../../components/layout/Navbar/Navbar'
 import './Projects.css'
 
 export function Projects() {
   const { PROJECTS } = useMayckon()
   const reduceMotion = useReduce()
   const navigate = useNavigate()
-  const location = useLocation()
 
   return (
-    <section id="projetos" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="projetos-title">
+    <>
+      <section id="projetos" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="projetos-title">
       <div className="ea-wrap">
         <div className="ea-projects-head">
           <div className="ea-section-head">
@@ -36,16 +36,15 @@ export function Projects() {
               transition={reveal(reduceMotion, index * 0.08, 0.8)}
             >
               <NotchedProjectCard
-                href={project.href}
+                href={`/projeto/${project.slug}`}
                 title={project.title}
-                description={project.description}
+                description={project.resumo}
                 image={project.image}
                 imageAlt={`${project.title} - projeto desenvolvido por Mayckon Duarte`}
-                badge={project.category}
-                tags={project.tags}
+                badge={project.categoria}
+                tags={project.tecnologias}
                 surface="var(--color-ea-page)"
                 onClick={(e) => {
-                  // Navigate to project detail page using hash
                   navigate(`/projeto/${project.slug}`)
                   e.preventDefault()
                 }}
@@ -55,6 +54,7 @@ export function Projects() {
         </div>
       </div>
     </section>
+    </>
   )
 }
 

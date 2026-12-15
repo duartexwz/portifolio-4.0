@@ -8,7 +8,8 @@ const SWEEP_EASE = [0.76, 0, 0.24, 1]
 const FLOOD = { fromRadius: 70, toRadius: 760 }
 
 export const InkSplash = ({ onOpen }) => {
-  const { name, SPLASH = DEFAULT_SPLASH } = useMayckon()
+  const { name: nameFromMayckon, SPLASH = DEFAULT_SPLASH } = useMayckon()
+  const name = nameFromMayckon || { first: 'Mayckon', last: 'Duarte' }
   const [tracing, setTracing] = useState(false)
   const [done, setDone] = useState(false)
   const openedRef = useRef(false)
