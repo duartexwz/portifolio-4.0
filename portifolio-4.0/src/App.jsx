@@ -6,6 +6,9 @@ import {
   EMPTY_LETTER,
 } from "./context/MayckonContext";
 import { HERO_DATA } from "./data/mayckonData";
+import projetosData from "./data/projetos.json";
+import tecnologiasData from "./data/tecnologias.json";
+import faqData from "./data/faq.json";
 import Hero from "./pages/Hero/Hero";
 import About from "./components/sections/About/About";
 import Services from "./components/sections/Services/Services";
@@ -17,8 +20,22 @@ import Feedbacks from "./pages/Feedbacks/Feedbacks";
 import LegalConsentModal from "./components/ui/LegalConsentModal/LegalConsentModal";
 import { Analytics } from "@vercel/analytics/react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useStaticData } from "./hooks/useStaticData";
 
 export function App() {
+  const { data: cachedProjetos, loading: carregandoProjetos } = useStaticData(
+    'projetos',
+    () => Promise.resolve(projetosData)
+  );
+  const { data: cachedTecnologias } = useStaticData(
+    'tecnologias',
+    () => Promise.resolve(tecnologiasData)
+  );
+  const { data: cachedFaq } = useStaticData(
+    'faq',
+    () => Promise.resolve(faqData)
+  );
+
   const value = {
     BRAND: HERO_DATA.brand,
     NAV_LINKS: HERO_DATA.navLinks,
@@ -31,11 +48,12 @@ export function App() {
     CONTACT: HERO_DATA.contact,
     FOOTER: HERO_DATA.footer,
     TESTIMONIALS: HERO_DATA.testimonials,
-    FAQ: HERO_DATA.faq,
+    FAQ: cachedFaq ?? HERO_DATA.faq,
     IMAGES: { portrait: HERO_DATA.portrait },
     BOOKS: HERO_DATA.books,
     BOOK_CARD: HERO_DATA.bookCard,
-    PROJECTS: HERO_DATA.projects,
+    PROJECTS: cachedProjetos ?? HERO_DATA.projects,
+    TECNOLOGIAS: cachedTecnologias ?? HERO_DATA.tecnologias,
     LETTER: HERO_DATA.letter ?? EMPTY_LETTER,
     SOCIAL_LINKS: HERO_DATA.socialLinks,
     MOTION: DEFAULT_MOTION,
