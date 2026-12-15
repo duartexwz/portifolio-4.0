@@ -23,7 +23,7 @@ export default function ProjetosDestaques() {
           <div className="ea-projects-cta">
             <InkButton
               label="Ver todos os projetos"
-              href="/projetos"
+              onClick={() => navigate("/projetos")}
               icon="up-right"
             />
           </div>

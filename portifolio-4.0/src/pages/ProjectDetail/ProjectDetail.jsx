@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import InkButton from '../../components/ui/InkButton/InkButton'
 import Navbar from '../../components/layout/Navbar/Navbar'
 import Footer from '../../components/sections/Footer/Footer'
@@ -7,6 +7,7 @@ import './ProjectDetail.css'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
+  const navigate = useNavigate()
   const projectData = projetosData.find((p) => p.slug === slug)
 
   if (!projectData) {
@@ -16,7 +17,7 @@ export default function ProjectDetail() {
         <div className="min-h-[70vh] bg-ea-page text-ea-ink p-8 flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-ea-display font-bold mb-3">Projeto não encontrado</h2>
           <p className="text-ea-muted mb-6">O projeto solicitado não existe ou foi removido.</p>
-          <InkButton label="Voltar aos projetos" href="/projetos" icon="up-right" />
+          <InkButton label="Voltar aos projetos" onClick={() => navigate("/projetos")} icon="up-right" />
         </div>
         <Footer />
       </>
