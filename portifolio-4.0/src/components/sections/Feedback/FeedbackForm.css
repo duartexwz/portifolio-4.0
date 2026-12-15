@@ -1,14 +1,24 @@
-/* Feedback form card - cor diferente do background da página */
+/* Feedback form card - branco, alinhado com as outras seções */
 .ea-feedback-form-section {
   padding: 0 0 100px;
 }
 
-/* Header com título e subtítulo */
-.ea-feedback-card-header {
+/* Grid de duas colunas: título | formulário */
+.ea-feedback-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Texto do título + subtítulo (coluna esquerda) */
+.ea-feedback-card-text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 40px;
+  gap: 20px;
+  max-width: 480px;
 }
 
 .ea-feedback-card-eyebrow {
@@ -21,11 +31,11 @@
 }
 
 .ea-feedback-card-title {
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(24px, 4vw, 36px);
   font-weight: 900;
   color: var(--color-ea-ink);
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
@@ -33,27 +43,16 @@
   font-size: 16px;
   color: var(--color-ea-muted);
   margin: 0;
-  max-width: 420px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* Wrapper do card com cor diferente do background */
-.ea-feedback-card-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  align-items: stretch;
-}
-
-/* O card tem background diferente da página (ink/escuro) */
+/* Card do formulário - branco */
 .ea-feedback-card-body {
-  background: var(--color-ea-ink);
-  color: var(--color-ea-page);
+  background: var(--color-ea-page);
   border-radius: 28px;
   padding: 40px 48px;
-  max-width: 700px;
-  border: 1px solid color-mix(in oklab, var(--color-ea-accent) 35%, transparent);
-  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.25);
+  border: 1px solid color-mix(in oklab, var(--color-ea-ink) 15%, transparent);
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.08);
 }
 
 .ea-feedback-card-body .ea-feedback-form {
@@ -83,7 +82,7 @@
 .ea-feedback-form-label {
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-ea-page);
+  color: var(--color-ea-ink);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0;
@@ -98,10 +97,10 @@
 .ea-feedback-form-textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid color-mix(in oklab, var(--color-ea-page) 25%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ea-ink) 20%, transparent);
   border-radius: 10px;
-  background: color-mix(in oklab, var(--color-ea-page) 8%, var(--color-ea-ink));
-  color: var(--color-ea-page);
+  background: #fff;
+  color: var(--color-ea-ink);
   font-family: inherit;
   font-size: 14px;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -114,7 +113,7 @@
 
 .ea-feedback-form-input::placeholder,
 .ea-feedback-form-textarea::placeholder {
-  color: color-mix(in oklab, var(--color-ea-page) 45%, transparent);
+  color: color-mix(in oklab, var(--color-ea-muted) 60%, transparent);
 }
 
 .ea-feedback-form-input:focus,
@@ -122,10 +121,9 @@
   outline: none;
   border-color: var(--color-ea-accent);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ea-accent) 25%, transparent);
-  background: color-mix(in oklab, var(--color-ea-page) 12%, var(--color-ea-ink));
 }
 
-/* Estrelas de avaliação - adaptadas para fundo escuro */
+/* Estrelas de avaliação - fundo branco */
 .ea-rating {
   display: flex;
   flex-direction: row-reverse;
@@ -135,7 +133,7 @@
 
 .ea-star {
   font-size: 26px;
-  color: color-mix(in oklab, var(--color-ea-page) 35%, transparent);
+  color: #d1d5db;
   background: none;
   border: none;
   cursor: pointer;
@@ -153,14 +151,14 @@
   color: var(--color-ea-accent);
 }
 
-/* Botão enviar - destacado no fundo escuro */
+/* Botão enviar - destacado no fundo branco */
 .ea-feedback-form-submit {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
   padding: 14px 32px;
-  background: var(--color-ea-accent);
+  background: var(--color-ea-ink);
   color: var(--color-ea-page);
   border: none;
   border-radius: 10px;
@@ -171,14 +169,14 @@
   cursor: pointer;
   transition: all 0.25s;
   margin-top: 8px;
-  box-shadow: 0 10px 20px -5px color-mix(in oklab, var(--color-ea-accent) 35%, transparent);
+  box-shadow: 0 10px 20px -5px rgb(0 0 0 / 0.12);
 }
 
 .ea-feedback-form-submit:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--color-ea-accent) 85%, black);
+  background: var(--color-ea-accent);
   color: var(--color-ea-page);
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -8px color-mix(in oklab, var(--color-ea-accent) 45%, transparent);
+  box-shadow: 0 14px 28px -8px rgb(0 0 0 / 0.16);
 }
 
 .ea-feedback-form-submit:disabled {
@@ -197,27 +195,27 @@
 }
 
 .ea-feedback-success {
-  background: color-mix(in oklab, #10b981 15%, var(--color-ea-ink));
+  background: color-mix(in oklab, #10b981 12%, var(--color-ea-page));
   border: 1px solid color-mix(in oklab, #10b981 35%, transparent);
-  color: var(--color-ea-page);
+  color: var(--color-ea-ink);
 }
 
 .ea-feedback-success h3 {
   margin: 0 0 8px;
-  color: #86efac;
+  color: #065f46;
   font-size: 20px;
 }
 
 .ea-feedback-success p {
   margin: 0;
-  color: color-mix(in oklab, var(--color-ea-page) 85%, transparent);
+  color: var(--color-ea-muted);
   font-size: 15px;
 }
 
 .ea-feedback-error {
-  background: color-mix(in oklab, #ef4444 12%, var(--color-ea-ink));
+  background: color-mix(in oklab, #ef4444 10%, var(--color-ea-page));
   border: 1px solid color-mix(in oklab, #ef4444 35%, transparent);
-  color: #fca5a5;
+  color: #991b1b;
   margin-top: 16px;
 }
 
@@ -227,21 +225,14 @@
 }
 
 /* Mobile - empilha tudo */
-@media (max-width: 700px) {
-  .ea-feedback-form-section {
-    padding-bottom: 80px;
+@media (max-width: 900px) {
+  .ea-feedback-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .ea-feedback-card-wrapper {
-    gap: 28px;
-  }
-
-  .ea-feedback-card-header {
-    margin-bottom: 24px;
-  }
-
-  .ea-feedback-card-title {
-    font-size: 26px;
+  .ea-feedback-card-text {
+    max-width: none;
   }
 
   .ea-feedback-card-body {
@@ -252,5 +243,19 @@
   .ea-feedback-form-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .ea-feedback-card-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ea-feedback-form-section {
+    padding-bottom: 80px;
+  }
+
+  .ea-feedback-card-body {
+    padding: 28px 20px;
   }
 }

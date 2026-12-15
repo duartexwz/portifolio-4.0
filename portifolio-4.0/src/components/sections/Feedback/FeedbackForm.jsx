@@ -91,21 +91,8 @@ export function FeedbackForm() {
       transition={reveal(reduceMotion, 0.2, 0.9)}
     >
       <div className="ea-feedback-card-wrapper">
-        <div className="ea-feedback-card-header">
-          <div className="ea-feedback-card-text">
-            <p className="ea-feedback-card-eyebrow">Deixe seu feedback</p>
-            <h2 className="ea-feedback-card-title">
-              Sua opinião faz a diferença
-            </h2>
-            <p className="ea-feedback-card-desc">
-              Conte como foi nossa parceria e ajude outras pessoas a conhecer
-              meu trabalho.
-            </p>
-          </div>
-        </div>
-
-        <div className="ea-feedback-card-body">
-          {status === 'success' ? (
+        {status === 'success' ? (
+          <div className="ea-feedback-card-body">
             <div className="ea-feedback-status ea-feedback-success">
               <h3>Obrigado!</h3>
               <p>
@@ -113,8 +100,21 @@ export function FeedbackForm() {
                 aqui.
               </p>
             </div>
-          ) : (
-            <m.form
+          </div>
+        ) : (
+          <div className="ea-feedback-grid-layout">
+            <div className="ea-feedback-card-text">
+              <p className="ea-feedback-card-eyebrow">Deixe seu feedback</p>
+              <h2 className="ea-feedback-card-title">
+                Sua opinião faz a diferença
+              </h2>
+              <p className="ea-feedback-card-desc">
+                Conte como foi nossa parceria e ajude outras pessoas a conhecer
+                meu trabalho.
+              </p>
+            </div>
+            <div className="ea-feedback-card-body">
+              <m.form
               onSubmit={handleSubmit}
               className="ea-feedback-form"
               initial={{ opacity: 0, transform: 'translateY(18px)' }}
@@ -260,9 +260,10 @@ export function FeedbackForm() {
                 {status === 'sending' ? 'Enviando...' : 'Enviar feedback'}
               </button>
             </m.form>
-          )}
+          </div>
         </div>
-      </div>
+      )}
+    </div>
     </m.section>
   );
 }
