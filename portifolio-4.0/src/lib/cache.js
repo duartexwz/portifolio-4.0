@@ -7,7 +7,7 @@
 const CACHE_VERSION = 'v1';
 
 function getCacheKey(key) {
-  return `ea_static_${CACHE_KEY_VERSION || CACHE_VERSION}_${key}`;
+  return `ea_static_${CACHE_VERSION}_${key}`;
 }
 
 export function saveStaticData(key, data) {

@@ -52,7 +52,7 @@ export function App() {
     IMAGES: { portrait: HERO_DATA.portrait },
     BOOKS: HERO_DATA.books,
     BOOK_CARD: HERO_DATA.bookCard,
-    PROJECTS: cachedProjetos ?? HERO_DATA.projects,
+    PROJECTS: cachedProjetos ? { items: cachedProjetos } : HERO_DATA.projects,
     TECNOLOGIAS: cachedTecnologias ?? HERO_DATA.tecnologias,
     LETTER: HERO_DATA.letter ?? EMPTY_LETTER,
     SOCIAL_LINKS: HERO_DATA.socialLinks,
