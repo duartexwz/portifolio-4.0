@@ -73,17 +73,17 @@ export function Feedback({ limit = 3, showAll = false }) {
           <div className="ea-feedback-cta">
             <button
               type="button"
-              className="ea-btn-ver-mais"
+              className="ea-btn-pill"
               onClick={() => {
-                const el = document.getElementById('feedback')
-                if (el) el.scrollIntoView({ behavior: 'smooth' })
                 window.location.href = '/feedbacks'
               }}
             >
-              Ver todos os feedbacks <span aria-hidden>→</span>
+              <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
+              <span className="ea-btn-pill-icon" aria-hidden="true">↗</span>
             </button>
           </div>
         )}
+
       </div>
     </section>
   )

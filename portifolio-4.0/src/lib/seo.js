@@ -148,16 +148,6 @@ export const STATIC_ROUTES = [
     inSitemap: false,
   },
   {
-    path: '/tecnologias',
-    title: 'Tecnologias: Python, FastAPI, React e PostgreSQL | Mayckon Duarte',
-    description:
-      'Stack de desenvolvimento de Mayckon Duarte: Python, FastAPI, React, JavaScript, TypeScript, PostgreSQL, Docker e integrações de pagamento.',
-    canonicalPath: '/',
-    changefreq: 'monthly',
-    priority: 0.5,
-    inSitemap: false,
-  },
-  {
     path: '/destaques',
     title: 'Projetos em Destaque | Mayckon Duarte',
     description:

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "sigla": "Py",
+    "nome": "Python",
+    "categoria": "Back-end",
+    "porcentagem": 92,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+    "ondeUsa": "Back-end services, APIs, automação e dados",
+    "projetos": 4
+  },
+  {
+    "id": 2,
+    "sigla": "FA",
+    "nome": "FastAPI",
+    "categoria": "Back-end",
+    "porcentagem": 90,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+    "ondeUsa": "APIs rápidas e assíncronas",
+    "projetos": 4
+  },
+  {
+    "id": 3,
+    "sigla": "JS",
+    "nome": "JavaScript",
+    "categoria": "Front-end",
+    "porcentagem": 78,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    "ondeUsa": "Interatividade e lógica client-side",
+    "projetos": 6
+  },
+  {
+    "id": 4,
+    "sigla": "Re",
+    "nome": "React",
+    "categoria": "Front-end",
+    "porcentagem": 65,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    "ondeUsa": "Interfaces de usuário e componentes",
+    "projetos": 6
+  },
+  {
+    "id": 6,
+    "sigla": "HC",
+    "nome": "HTML & CSS",
+    "categoria": "Front-end",
+    "porcentagem": 90,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+    "ondeUsa": "Estrutura e estilização de páginas",
+    "projetos": 6
+  },
+  {
+    "id": 7,
+    "sigla": "No",
+    "nome": "Node.js",
+    "categoria": "Back-end",
+    "porcentagem": 20,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+    "ondeUsa": "Ambientes serverless e APIs leves",
+    "projetos": 1
+  },
+  {
+    "id": 8,
+    "sigla": "PG",
+    "nome": "PostgreSQL",
+    "categoria": "Banco de Dados",
+    "porcentagem": 78,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+    "ondeUsa": "Bancos de dados relacionais",
+    "projetos": 5
+  },
+  {
+    "id": 10,
+    "sigla": "Dk",
+    "nome": "Docker",
+    "categoria": "DevOps & Infra",
+    "porcentagem": 70,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+    "ondeUsa": "Containerização e deployment",
+    "projetos": 5
+  },
+  {
+    "id": 12,
+    "sigla": "Lx",
+    "nome": "Linux",
+    "categoria": "DevOps & Infra",
+    "porcentagem": 40,
+    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
+    "ondeUsa": "Servidores e ambiente de desenvolvimento",
+    "projetos": 3
+  }
+]

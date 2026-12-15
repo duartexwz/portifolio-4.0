@@ -1,7 +1,6 @@
 import { m } from 'motion/react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
-import Navbar from '../../../components/layout/Navbar/Navbar'
 import './Services.css'
 
 export function Services() {

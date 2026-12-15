@@ -1,11 +1,11 @@
 // Hero.jsx
 import { HERO_DATA } from '../../data/mayckonData';
 import Mayckon from '@/components/ui/Mayckon-author-hero';
-import {Tecnologias} from '../../components/sections/Tecnologias/Tecnologias';
-import Projects from '../../components/sections/Projects/Projects';
 import About from '../../components/sections/About/About';
 import Services from '../../components/sections/Services/Services';
+import ProjetosDestaques from '@/components/sections/ProjetosDestaques/ProjetosDestaques';
 import FAQ from '../../components/sections/FAQ/FAQ';
+import {Technologies} from '@/components/sections/Technologies/Technologies';
 import Footer from '../../components/sections/Footer/Footer';
 import Feedback from '../../components/sections/Feedback/Feedback';
 import './Hero.css'
@@ -25,10 +25,10 @@ export const Hero = () => {
         socialLinks={HERO_DATA.socialLinks}
       />
 
-      <Tecnologias />
-      <Projects />
-      <About />
       <Services />
+      <Technologies />
+      <ProjetosDestaques />
+      <About />
       <FAQ />
       <Feedback limit={3} showAll={false} />
       <Footer />

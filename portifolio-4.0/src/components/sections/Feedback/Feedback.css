@@ -72,8 +72,9 @@
 }
 
 .ea-feedback-cta {
-  margin-top: 32px;
-  text-align: center;
+  margin-top: 36px;
+  display: flex;
+  justify-content: center; 
 }
 
 .ea-btn-ver-mais {
@@ -115,6 +116,49 @@
   background: linear-gradient(90deg, #efe9df 25%, #f6f4f0 50%, #efe9df 75%);
   background-size: 200% 100%;
   animation: ea-skeleton 1.5s infinite;
+}
+
+.ea-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-ea-ink, #171412) 22%, transparent);
+  background: transparent;
+  color: var(--color-ea-ink, #171412);
+  font-family: var(--font-ea-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.ea-btn-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: var(--color-ea-accent, #ff4829);
+  color: var(--color-ea-page, #f6f4f0);
+  font-family: var(--font-ea-sans);
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-btn-pill:hover {
+  border-color: var(--color-ea-accent, #ff4829);
+  background-color: color-mix(in oklab, var(--color-ea-accent, #ff4829) 6%, transparent);
+}
+
+.ea-btn-pill:hover .ea-btn-pill-icon {
+  transform: translate(1.5px, -1.5px) scale(1.04);
 }
 
 @keyframes ea-skeleton {

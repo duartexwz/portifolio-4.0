@@ -34,7 +34,7 @@ export default function ProjectsPage() {
               transition={reveal(reduceMotion, index * 0.08, 0.8)}
             >
               <Link to={`/projeto/${project.slug}`} className="ea-project-link block group">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e8e2d9] shadow-inner mb-4">
+                <div className="relative aspect-4/3 overflow-hidden rounded-[28px] bg-[#e8e2d9] shadow-inner mb-4">
                   <img
                     src={project.image}
                     alt={`${project.title} - projeto desenvolvido por Mayckon Duarte`}
@@ -53,9 +53,6 @@ export default function ProjectsPage() {
                     <li key={tech} className="ea-project-tag">{tech}</li>
                   ))}
                 </ul>
-                <span className="mt-6 inline-block text-ea-accent font-medium uppercase tracking-wider text-xs">
-                  Ver caso completo &rarr;
-                </span>
               </Link>
             </m.div>
           ))}

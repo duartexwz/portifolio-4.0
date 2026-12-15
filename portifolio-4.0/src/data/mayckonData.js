@@ -20,13 +20,12 @@ export const HERO_DATA = {
   navStatus: { label: "Disponível", detail: "Entre em contato" },
   navLinks: {
     left: [
-      { label: "Início", href: "#top", active: true },
+      { label: "Início", href: "/", active: true },
       { label: "Sobre", href: "#sobre" },
       { label: "Serviços", href: "#servicos" },
-      { label: "Tecnologias", href: "#tecnologias" },
     ],
     right: [
-      { label: "Projetos", href: "#projetos" },
+      { label: "Projetos", href: "#projetos-destaques" },
       { label: "Feedback", href: "#feedback" },
     ],
   },

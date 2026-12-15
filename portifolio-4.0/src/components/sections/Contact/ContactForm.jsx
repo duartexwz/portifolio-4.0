@@ -17,13 +17,14 @@ export function ContactForm() {
 
     const formData = new FormData(e.currentTarget)
     const nome = formData.get('nome') || ''
+    const email = formData.get('email') || ''
     const tipoProjeto = formData.get('tipo_projeto') || ''
     const telefone = formData.get('telefone') || ''
-    const ideia = formData.get('ideia') || ''
+    const mensagem = formData.get('mensagem') || ''
 
-    const mensagem = `Olá Mayckon! Gostaria de solicitar um orçamento.\n\nNome: ${nome}\nTipo de projeto: ${tipoProjeto}\nTelefone: ${telefone}\nIdeia: ${ideia}`
+    const textoMensagem = `Olá Mayckon! Gostaria de solicitar um orçamento.\n\nNome: ${nome}\nE-mail: ${email}\nTipo de projeto: ${tipoProjeto}\nTelefone: ${telefone}\nMensagem: ${mensagem}`
 
-    const url = `https://wa.me/5561984092729?text=${encodeURIComponent(mensagem)}`
+    const url = `https://wa.me/5561984092729?text=${encodeURIComponent(textoMensagem)}`
     window.open(url, '_blank')
   }
 
@@ -54,17 +55,14 @@ export function ContactForm() {
         </div>
 
         <div className="ea-contact-form-field">
-          <label className="ea-contact-form-label">Tipo de projeto</label>
-          <select name="tipo_projeto" required className="ea-contact-form-select">
-            <option value="" disabled hidden>
-              Selecione uma opção
-            </option>
-            {SERVICOS.map((servico) => (
-              <option key={servico.value} value={servico.label}>
-                {servico.label}
-              </option>
-            ))}
-          </select>
+          <label className="ea-contact-form-label">E-mail</label>
+          <input
+            name="email"
+            type="email"
+            required
+            className="ea-contact-form-input"
+            placeholder="seu@email.com"
+          />
         </div>
 
         <div className="ea-contact-form-field">
@@ -78,10 +76,24 @@ export function ContactForm() {
           />
         </div>
 
+        <div className="ea-contact-form-field">
+          <label className="ea-contact-form-label">Tipo de projeto</label>
+          <select name="tipo_projeto" required className="ea-contact-form-select">
+            <option value="" disabled hidden>
+              Selecione uma opção
+            </option>
+            {SERVICOS.map((servico) => (
+              <option key={servico.value} value={servico.label}>
+                {servico.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="ea-contact-form-field ea-contact-form-field-full">
-          <label className="ea-contact-form-label">Sua ideia / mensagem</label>
+          <label className="ea-contact-form-label">Sua mensagem</label>
           <textarea
-            name="ideia"
+            name="mensagem"
             required
             rows="4"
             className="ea-contact-form-textarea"
