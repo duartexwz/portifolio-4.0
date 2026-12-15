@@ -32,6 +32,7 @@ export const Hero = () => {
       <FAQ />
       <Feedback limit={3} showAll={false} />
       <Footer />
+      <!-- DEPLOY-MARKER: vercel-deploy-ok-2026-12-15 -->
     </>
   );
 };
