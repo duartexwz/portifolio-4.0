@@ -1,26 +1,73 @@
-/* Feedback form section */
+/* Feedback form card - cor diferente do background da página */
 .ea-feedback-form-section {
-  padding: 0 0 120px;
+  padding: 0 0 100px;
 }
 
-.ea-feedback-form-section .ea-section-head {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 56px;
-}
-
-.ea-feedback-form {
+/* Header com título e subtítulo */
+.ea-feedback-card-header {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 760px;
-  margin: 0 auto;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.ea-feedback-card-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ea-accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ea-feedback-card-title {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 900;
+  color: var(--color-ea-ink);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ea-feedback-card-desc {
+  font-size: 16px;
+  color: var(--color-ea-muted);
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+/* Wrapper do card com cor diferente do background */
+.ea-feedback-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* O card tem background diferente da página (ink/escuro) */
+.ea-feedback-card-body {
+  background: var(--color-ea-ink);
+  color: var(--color-ea-page);
+  border-radius: 28px;
+  padding: 40px 48px;
+  max-width: 700px;
+  border: 1px solid color-mix(in oklab, var(--color-ea-accent) 35%, transparent);
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.25);
+}
+
+.ea-feedback-card-body .ea-feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: none;
+  margin: 0;
 }
 
 .ea-feedback-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 .ea-feedback-form-field {
@@ -34,10 +81,12 @@
 }
 
 .ea-feedback-form-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-ea-ink);
-  letter-spacing: 0.02em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ea-page);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0;
 }
 
 .ea-required {
@@ -48,14 +97,14 @@
 .ea-feedback-form-input,
 .ea-feedback-form-textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid rgb(23 20 18 / 0.16);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--color-ea-ink);
+  padding: 12px 16px;
+  border: 1px solid color-mix(in oklab, var(--color-ea-page) 25%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-ea-page) 8%, var(--color-ea-ink));
+  color: var(--color-ea-page);
   font-family: inherit;
   font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .ea-feedback-form-textarea {
@@ -65,108 +114,143 @@
 
 .ea-feedback-form-input::placeholder,
 .ea-feedback-form-textarea::placeholder {
-  color: var(--color-ea-muted);
+  color: color-mix(in oklab, var(--color-ea-page) 45%, transparent);
 }
 
 .ea-feedback-form-input:focus,
 .ea-feedback-form-textarea:focus {
   outline: none;
   border-color: var(--color-ea-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ea-accent) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ea-accent) 25%, transparent);
+  background: color-mix(in oklab, var(--color-ea-page) 12%, var(--color-ea-ink));
 }
 
-/* Estrelas de avaliação */
+/* Estrelas de avaliação - adaptadas para fundo escuro */
 .ea-rating {
   display: flex;
   flex-direction: row-reverse;
-  gap: 10px;
+  gap: 12px;
   justify-content: flex-end;
 }
 
 .ea-star {
-  font-size: 28px;
-  color: #d1d5db;
+  font-size: 26px;
+  color: color-mix(in oklab, var(--color-ea-page) 35%, transparent);
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 2px 4px;
   line-height: 1;
   transition: transform 0.15s, color 0.15s;
 }
 
 .ea-star:hover {
-  color: #f59e0b;
+  color: var(--color-ea-accent);
   transform: translateY(-2px);
 }
 
 .ea-star-filled {
-  color: #f59e0b;
+  color: var(--color-ea-accent);
 }
 
-/* Botão enviar */
+/* Botão enviar - destacado no fundo escuro */
 .ea-feedback-form-submit {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 12px 28px;
-  background: var(--color-ea-ink);
+  padding: 14px 32px;
+  background: var(--color-ea-accent);
   color: var(--color-ea-page);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s;
   margin-top: 8px;
+  box-shadow: 0 10px 20px -5px color-mix(in oklab, var(--color-ea-accent) 35%, transparent);
 }
 
 .ea-feedback-form-submit:hover:not(:disabled) {
-  background: var(--color-ea-accent);
+  background: color-mix(in oklab, var(--color-ea-accent) 85%, black);
   color: var(--color-ea-page);
   transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px color-mix(in oklab, var(--color-ea-accent) 45%, transparent);
 }
 
 .ea-feedback-form-submit:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 /* Mensagens de status */
 .ea-feedback-status {
   text-align: center;
-  padding: 40px 20px;
-  border-radius: 12px;
-  max-width: 760px;
+  padding: 36px 24px;
+  border-radius: 16px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
 .ea-feedback-success {
-  background: color-mix(in oklab, #10b981 12%, transparent);
+  background: color-mix(in oklab, #10b981 15%, var(--color-ea-ink));
   border: 1px solid color-mix(in oklab, #10b981 35%, transparent);
-  color: var(--color-ea-ink);
+  color: var(--color-ea-page);
 }
 
 .ea-feedback-success h3 {
   margin: 0 0 8px;
-  color: #065f46;
+  color: #86efac;
+  font-size: 20px;
+}
+
+.ea-feedback-success p {
+  margin: 0;
+  color: color-mix(in oklab, var(--color-ea-page) 85%, transparent);
+  font-size: 15px;
 }
 
 .ea-feedback-error {
-  background: color-mix(in oklab, #ef4444 10%, transparent);
+  background: color-mix(in oklab, #ef4444 12%, var(--color-ea-ink));
   border: 1px solid color-mix(in oklab, #ef4444 35%, transparent);
-  color: #991b1b;
+  color: #fca5a5;
   margin-top: 16px;
 }
 
+.ea-feedback-error p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Mobile - empilha tudo */
 @media (max-width: 700px) {
-  .ea-feedback-form-grid {
-    grid-template-columns: 1fr;
+  .ea-feedback-form-section {
+    padding-bottom: 80px;
   }
 
-  .ea-feedback-form-section {
-    padding-bottom: 96px;
+  .ea-feedback-card-wrapper {
+    gap: 28px;
+  }
+
+  .ea-feedback-card-header {
+    margin-bottom: 24px;
+  }
+
+  .ea-feedback-card-title {
+    font-size: 26px;
+  }
+
+  .ea-feedback-card-body {
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+
+  .ea-feedback-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
