@@ -38,14 +38,14 @@ export function NotchedProjectCard({
   }
 
   const sharedClassName = cn(
-    'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
+    'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)] gap-6',
     className,
   )
 
   const content = (
     <>
       <div className="relative">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e8e2d9]">
+        <div className="relative aspect-4/3 overflow-hidden rounded-[28px] bg-[#e8e2d9]">
           <img
             src={image}
             alt={screen ? '' : imageAlt}
@@ -105,10 +105,10 @@ export function NotchedProjectCard({
         <span
           aria-hidden
           className={cn(
-            'absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-[#efe9df] text-[var(--color-ea-ink)] transition-[background-color,color,transform] duration-300 group-hover:scale-105',
+            'absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-[#efe9df] text-(--color-ea-ink) transition-[background-color,color,transform] duration-300 group-hover:scale-105',
             accent
-              ? 'group-hover:bg-[var(--card-accent)] group-hover:text-[var(--card-accent-fg)]'
-              : 'group-hover:bg-[var(--color-ea-accent)] group-hover:text-[var(--color-ea-page)]',
+              ? 'group-hover:bg-(--card-accent) group-hover:text-(--card-accent-fg)'
+              : 'group-hover:bg-(--color-ea-accent) group-hover:text-(--color-ea-page)',
           )}
           style={{
             width: DISC,

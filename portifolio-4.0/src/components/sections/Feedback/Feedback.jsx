@@ -8,21 +8,23 @@ export function Feedback({ limit = 3, showAll = false }) {
   const navigate = useNavigate()
 
   const exibidos = showAll ? feedbacks : feedbacks.slice(0, limit)
-  const temMais = feedbacks.length > (showAll ? feedbacks.length : limit)
 
   if (loading) {
     return (
       <section id="feedback" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="feedback-title">
         <div className="ea-wrap">
-          <div className="ea-section-head">
-            <p className="ea-eyebrow">Feedback</p>
-            <h2 id="feedback-title" className="ea-section-title font-ea-display">O que dizem sobre meu trabalho</h2>
+          <div className="ea-feedbacks-head">
+            <div className="ea-section-head">
+              <p className="ea-eyebrow">Feedback</p>
+              <h2 id="feedback-title" className="ea-section-title font-ea-display">O que dizem sobre meu trabalho</h2>
+            </div>
+            <div className="ea-feedbacks-skeleton">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="ea-feedback-skeleton" />
+              ))}
+            </div>
           </div>
-          <div className="ea-feedbacks-skeleton">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="ea-feedback-skeleton" />
-            ))}
-          </div>
+
         </div>
       </section>
     )
@@ -31,14 +33,27 @@ export function Feedback({ limit = 3, showAll = false }) {
   return (
     <section id="feedback" className="ea-section bg-ea-page text-ea-ink" aria-labelledby="feedback-title">
       <div className="ea-wrap">
-        <div className="ea-section-head">
-          <p className="ea-eyebrow">Feedback</p>
-          <h2 id="feedback-title" className="ea-section-title font-ea-display">O que dizem sobre meu trabalho</h2>
-          <p className="ea-section-desc">
-            Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.
-          </p>
+        <div className="ea-feedback-head">
+          <div className="ea-section-head">
+            <p className="ea-eyebrow">Feedback</p>
+            <h2 id="feedback-title" className="ea-section-title font-ea-display">O que dizem sobre meu trabalho</h2>
+            <p className="ea-section-desc">
+              Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.
+            </p>
+            <div className="ea-feedback-cta">
+              <button
+                type="button"
+                className="ea-btn-pill"
+                onClick={() => {
+                  navigate('/feedbacks')
+                }}
+              >
+                <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
+                <span className="ea-btn-pill-icon" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
         </div>
-
         <div className="ea-feedbacks-grid">
           {exibidos.map((item) => (
             <m.div
@@ -70,21 +85,6 @@ export function Feedback({ limit = 3, showAll = false }) {
             </m.div>
           ))}
         </div>
-
-        {!showAll && temMais && (
-          <div className="ea-feedback-cta">
-            <button
-              type="button"
-              className="ea-btn-pill"
-              onClick={() => {
-                navigate('/feedbacks')
-              }}
-            >
-              <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
-              <span className="ea-btn-pill-icon" aria-hidden="true">↗</span>
-            </button>
-          </div>
-        )}
 
       </div>
     </section>

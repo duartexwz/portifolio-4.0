@@ -22,11 +22,11 @@ export const HERO_DATA = {
     left: [
       { label: "Início", href: "/", active: true },
       { label: "Sobre", href: "#sobre" },
-      { label: "Serviços", href: "/#servicos" },
+      { label: "Serviços", href: "#servicos" },
     ],
     right: [
-      { label: "Projetos", href: "/#projetosDestaques" },
-      { label: "Feedback", href: "/#feedbacks" },
+      { label: "Projetos", href: "#projetosDestaques" },
+      { label: "Feedback", href: "#feedback" },
     ],
   },
   navCta: {
@@ -156,7 +156,7 @@ export const HERO_DATA = {
     title: "O que dizem sobre meu trabalho",
     description:
       "Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.",
-    cta: { label: "Ver todos os feedbacks", href: "https://mayckondev.vercel.app/feedbacks" },
+    cta: { label: "Ver todos os feedbacks", href: "/feedbacks" },
     items: [
       {
         quote:
