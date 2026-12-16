@@ -899,8 +899,8 @@ const HeroNavbar = () => {
   return (
     <header className="ea-wrap">
       <nav aria-label="Main" className="ea-nav">
-        <a
-          href={BRAND.href}
+        <Link
+          to="/"
           className="ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase"
         >
           <m.span
@@ -911,7 +911,7 @@ const HeroNavbar = () => {
           >
             {BRAND.name}
           </m.span>
-        </a>
+        </Link>
 
         <m.p
           className="ea-nav-status"
