@@ -18,7 +18,6 @@ import TermsOfUse from "./components/sections/TermsOfUse/TermsOfUse";
 import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 import Feedbacks from "./pages/Feedbacks/Feedbacks";
 import LegalConsentModal from "./components/ui/LegalConsentModal/LegalConsentModal";
-import { Analytics } from "@vercel/analytics/react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useStaticData } from "./hooks/useStaticData";
 
@@ -36,6 +35,10 @@ export function App() {
     () => Promise.resolve(faqData)
   );
 
+  const projetosList = Array.isArray(cachedProjetos)
+    ? cachedProjetos
+    : (HERO_DATA.projects?.items ?? []);
+
   const value = {
     BRAND: HERO_DATA.brand,
     NAV_LINKS: HERO_DATA.navLinks,
@@ -52,7 +55,13 @@ export function App() {
     IMAGES: { portrait: HERO_DATA.portrait },
     BOOKS: HERO_DATA.books,
     BOOK_CARD: HERO_DATA.bookCard,
-    PROJECTS: cachedProjetos ? { items: cachedProjetos } : HERO_DATA.projects,
+    PROJECTS: {
+      eyebrow: HERO_DATA.projects?.eyebrow ?? 'Projetos',
+      title: HERO_DATA.projects?.title ?? 'Projetos',
+      description: HERO_DATA.projects?.description ?? '',
+      cta: HERO_DATA.projects?.cta ?? { label: 'Ver todos os projetos', href: '/projetos' },
+      items: projetosList,
+    },
     TECNOLOGIAS: cachedTecnologias ?? HERO_DATA.tecnologias,
     LETTER: HERO_DATA.letter ?? EMPTY_LETTER,
     SOCIAL_LINKS: HERO_DATA.socialLinks,
@@ -63,7 +72,6 @@ export function App() {
 
   return (
     <MayckonContext.Provider value={value}>
-      <Analytics />
       <LazyMotion features={domAnimation}>
         <LegalConsentModal />
         <Router>
