@@ -37,7 +37,7 @@ export function App() {
 
   const projetosList = Array.isArray(cachedProjetos)
     ? cachedProjetos
-    : (HERO_DATA.projects?.items ?? []);
+    : (HERO_DATA.projects?.items? ?? []);
 
   const value = {
     BRAND: HERO_DATA.brand,

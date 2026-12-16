@@ -23,7 +23,7 @@ export function Testimonials() {
         </div>
 
         <div className="ea-testimonials-grid">
-          {TESTIMONIALS.items.map((item, index) => (
+          {TESTIMONIALS?.items?.map((item, index) => (
             <m.blockquote
               key={`${item.name}-${index}`}
               className="ea-testimonial-card"

@@ -9,7 +9,7 @@ export default function ProjetosDestaques() {
   const reduceMotion = useReduce()
   const navigate = useNavigate()
 
-  const destaqueProjects = (PROJECTS?.items ?? []).slice(0, 3)
+  const destaqueProjects = (PROJECTS?.items? ?? []).slice(0, 3)
 
   return (
     <section id="projetos-destaques" className="ea-section bg-ea-page text-ea-ink">

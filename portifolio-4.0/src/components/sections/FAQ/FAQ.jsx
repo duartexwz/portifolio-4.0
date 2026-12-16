@@ -63,7 +63,7 @@ export function FAQ() {
         </div>
 
         <div className="ea-faq-list">
-          {faq.items.map((item, index) => (
+          {faq?.items?.map((item, index) => (
             <FAQItem
               key={item.question}
               item={item}

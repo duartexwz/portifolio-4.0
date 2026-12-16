@@ -10,7 +10,7 @@ export function Projects() {
   const reduceMotion = useReduce()
   const navigate = useNavigate()
 
-  const projetos = PROJECTS?.items ?? []
+  const projetos = PROJECTS?.items? ?? []
 
   return (
     <>

@@ -18,7 +18,7 @@ export function Services() {
         </div>
 
         <div className="ea-services-grid">
-          {SERVICES.items.map((item, index) => (
+          {SERVICES?.items?.map((item, index) => (
             <m.a
               key={item.title}
               href={item.href}
