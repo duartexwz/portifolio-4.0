@@ -26,6 +26,7 @@ import {
 } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array<string | false | null | undefined>) =>
@@ -851,12 +852,15 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
 type NavLinkProps = { label: string; href: string; active?: boolean; step: number }
 
+const isInternalRoute = (href: string) => !href.startsWith('#') && !href.startsWith('http')
+
 // The wordmark arrives first; each link follows by its distance from it, so the bar opens outward from the centre
 const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
   // Hooks
   const { MOTION } = useMayckon()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
+  const Comp = isInternalRoute(href) ? Link : 'a'
 
   return (
     <m.li
@@ -864,8 +868,9 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
       animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + step * 0.08, 0.8)}
     >
-      <a
-        href={href}
+      <Comp
+        to={isInternalRoute(href) ? href : undefined}
+        href={isInternalRoute(href) ? undefined : href}
         aria-current={active ? 'page' : undefined}
         className={cn(
           'ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase',
@@ -877,7 +882,7 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
           <span>{label}</span>
           <span aria-hidden>{label}</span>
         </span>
-      </a>
+      </Comp>
     </m.li>
   )
 }

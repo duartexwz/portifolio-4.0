@@ -38,8 +38,6 @@ export function NotchedProjectCard({
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noreferrer"
       className={cn(
         'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
         className,

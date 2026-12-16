@@ -1,5 +1,8 @@
 import { useMayckon } from '../../../context/MayckonContext'
+import { Link } from 'react-router-dom'
 import './Footer.css'
+
+const isInternalRoute = (href: string) => !href.startsWith('#') && !href.startsWith('http')
 
 export function Footer() {
   const { BRAND, FOOTER, SOCIAL_LINKS } = useMayckon()
@@ -24,11 +27,20 @@ export function Footer() {
           <nav className="ea-footer-nav" aria-label="Navegação do rodapé">
             <p className="ea-footer-nav-label">Navegação</p>
             <ul className="ea-footer-links">
-              {FOOTER.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="ea-footer-link">{link.label}</a>
-                </li>
-              ))}
+              {FOOTER.links.map((link) => {
+                const Comp = isInternalRoute(link.href) ? Link : 'a'
+                return (
+                  <li key={link.label}>
+                    <Comp
+                      to={isInternalRoute(link.href) ? link.href : undefined}
+                      href={isInternalRoute(link.href) ? undefined : link.href}
+                      className="ea-footer-link"
+                    >
+                      {link.label}
+                    </Comp>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         </div>
