@@ -9,8 +9,7 @@ const FLOOD = { fromRadius: 70, toRadius: 760 }
 
 export const InkSplash = ({ onOpen }) => {
   const { name: nameFromMayckon, SPLASH = DEFAULT_SPLASH } = useMayckon()
-  const name = nameFromMayckon || { first: 'Mayckon', last: 'Duarte' }
-  const [tracing, setTracing] = useState(false)
+  const name = nameFromMayckon || { first: 'Mayckon', last: 'Duarte' }  const [tracing, setTracing] = useState(false)
   const [done, setDone] = useState(false)
   const openedRef = useRef(false)
 
@@ -89,19 +88,19 @@ export const InkSplash = ({ onOpen }) => {
 
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
             <text x={500} y={205} fontSize={130} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
-              {name.first.toUpperCase()}
+              {(name?.first || 'Mayckon').toUpperCase()}
             </text>
             <text x={500} y={340} fontSize={115} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
-              {name.last.toUpperCase()}
+              {(name?.last || 'Duarte').toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
             <text x={500} y={205} fontSize={130} letterSpacing='0.02em' fill='var(--color-ea-accent, #ff3b1d)'>
-              {name.first.toUpperCase()}
+              {(name?.first || 'Mayckon').toUpperCase()}
             </text>
             <text x={500} y={340} fontSize={115} letterSpacing='0.02em' fill='var(--color-ea-page, #f6f4ef)'>
-              {name.last.toUpperCase()}
+              {(name?.last || 'Duarte').toUpperCase()}
             </text>
           </g>
         </svg>
