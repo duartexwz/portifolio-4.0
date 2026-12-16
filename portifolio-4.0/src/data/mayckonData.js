@@ -1,26 +1,11 @@
 import projetosData from './projetos.json';
 
-export const SEARCH_PARAMS = {
-    keywords: [
-      "desenvolvedor em brasilia",
-      "desenvolvedor full stack",
-      "desenvolvedor back end",
-      "programador",
-      "desenvolvedor python",
-      "desenvolvedor react",
-      "desenvolvedor python brasilia",
-      "desenvolvedor full stack brasilia",
-    ],
-    description:
-      "Busque por: desenvolvedor em brasilia, desenvolvedor full stack, desenvolvedor back end, programador e mais",
-};
-
 export const HERO_DATA = {
-  brand: { name: "MAYCKON.", href: "#top" },
+  brand: { name: "MAYCKON.", href: "/" },
   navStatus: { label: "Disponível", detail: "Entre em contato" },
   navLinks: {
     left: [
-      { label: "Início", href: "/", active: true },
+      { label: "Início", href: "/" },
       { label: "Sobre", href: "#sobre" },
       { label: "Serviços", href: "#servicos" },
     ],
@@ -46,7 +31,7 @@ export const HERO_DATA = {
     width: 1072,
     height: 1336,
   },
-  bookCard: { href: "#projetos", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
+  bookCard: { href: "/projetos", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
   books: [
     {
       label: "Case Institucional",
@@ -225,8 +210,9 @@ export const HERO_DATA = {
     note: "Criando experiências digitais com design e tecnologia.",
     copyright: "© 2026 Mayckon Duarte. Todos os direitos reservados.",
     links: [
-      { label: "Home", href: "#top" },
+      { label: "Home", href: "/" },
       { label: "Todos os Projetos", href: "/projetos" },
+      { label: "Feedbacks", href: "/feedbacks" },
     ],
     legal: {
       privacyPolicy: "/politica-de-privacidade",

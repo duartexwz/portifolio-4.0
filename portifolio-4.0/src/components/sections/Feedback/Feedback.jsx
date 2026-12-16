@@ -1,11 +1,10 @@
 import { m } from 'motion/react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useFeedbacks } from '../../../hooks/useFeedbacks'
 import './Feedback.css'
 
 export function Feedback({ limit = 3, showAll = false }) {
   const { feedbacks, loading } = useFeedbacks()
-  const navigate = useNavigate()
 
   const exibidos = showAll ? feedbacks : feedbacks.slice(0, limit)
 
@@ -40,19 +39,15 @@ export function Feedback({ limit = 3, showAll = false }) {
             <p className="ea-section-desc">
               Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.
             </p>
+          </div>
+          {!showAll && (
             <div className="ea-feedback-cta">
-              <button
-                type="button"
-                className="ea-btn-pill"
-                onClick={() => {
-                  navigate('/feedbacks')
-                }}
-              >
+              <Link to="/feedbacks" className="ea-btn-pill">
                 <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
                 <span className="ea-btn-pill-icon" aria-hidden="true">↗</span>
-              </button>
+              </Link>
             </div>
-          </div>
+          )}
         </div>
         <div className="ea-feedbacks-grid">
           {exibidos.map((item) => (
@@ -77,7 +72,9 @@ export function Feedback({ limit = 3, showAll = false }) {
               <p className="ea-feedback-quote">{item.comentario || item.texto || item.quote || ''}</p>
               <div className="ea-feedback-author">
                 <strong>{item.nome || item.cliente || 'Cliente'}</strong>
-                {item.cargo || item.funcao && <span className="ea-feedback-role">· {item.cargo || item.funcao}</span>}
+                {(item.cargo || item.funcao) && (
+                  <span className="ea-feedback-role">· {item.cargo || item.funcao}</span>
+                )}
               </div>
               {item.projeto_slug && (
                 <span className="ea-feedback-project">{item.projeto_slug}</span>

@@ -26,7 +26,7 @@ import {
 } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array<string | false | null | undefined>) =>
@@ -438,7 +438,9 @@ const AuthorCoverSunrise = (props: SVGProps<SVGSVGElement>) => {
 type InkButtonProps = {
   label: string
   icon?: 'right' | 'up-right'
+  to?: string
   href?: string
+  target?: string
   disabled?: boolean
   onClick?: () => void
   className?: string
@@ -448,7 +450,7 @@ type InkButtonProps = {
  * The hero's one button style: an outlined pill with an orange disc. On hover ink floods the pill outward from the
  * disc, the label turns to the page colour, and the arrow leaves its disc as a fresh one slides in.
  */
-const InkButton = ({ label, icon = 'right', href, disabled = false, onClick, className }: InkButtonProps) => {
+const InkButton = ({ label, icon = 'right', to, href, target, disabled = false, onClick, className }: InkButtonProps) => {
   // Vars
   const Arrow = icon === 'up-right' ? ArrowUpRightIcon : ArrowRightIcon
   const classes = cn('ea-cta', icon === 'up-right' && 'ea-cta-diagonal', className)
@@ -463,9 +465,26 @@ const InkButton = ({ label, icon = 'right', href, disabled = false, onClick, cla
     </>
   )
 
+  const internalRoute =
+    to || (href && target !== '_blank' && (href.startsWith('/') || href.startsWith('#')) ? (href.startsWith('#') ? `/${href}` : href) : null)
+
+  if (internalRoute) {
+    return (
+      <Link to={internalRoute} className={classes} onClick={onClick}>
+        {content}
+      </Link>
+    )
+  }
+
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a
+        href={href}
+        target={target}
+        rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        className={classes}
+        onClick={onClick}
+      >
         {content}
       </a>
     )
@@ -693,6 +712,8 @@ const FLOOD = { fromRadius: 70, toRadius: 760 }
 
 type InkSplashProps = { onOpen: () => void }
 
+let hasPlayedIntroSplash = false
+
 /**
  * The opening scene on a page of ink. The name is drawn in outline as if on a proof, a circle of light
  * sweeps in and floods the letters solid, then the light opens from the centre into a hole onto the hero.
@@ -720,13 +741,14 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
     if (openedRef.current) return
 
     openedRef.current = true
+    hasPlayedIntroSplash = true
     onOpen()
 
     // Grows until the hole passes the screen's corners
     const radius = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 24
 
     animate(hole, radius, { duration: SPLASH.openDuration, ease: SWEEP_EASE }).then(() => setDone(true))
-  }, [hole, onOpen])
+  }, [hole, onOpen, SPLASH.openDuration])
 
   // Waits for the display font so the outlines trace the real letters, but never longer than fontTimeout
   useEffect(() => {
@@ -852,15 +874,34 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
 type NavLinkProps = { label: string; href: string; active?: boolean; step: number }
 
-const isInternalRoute = (href: string) => !href.startsWith('#') && !href.startsWith('http')
+const isHashRoute = (href: string) => href.startsWith('#')
+const isInternalRoute = (href: string) => href.startsWith('/') || isHashRoute(href)
 
 // The wordmark arrives first; each link follows by its distance from it, so the bar opens outward from the centre
-const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
+const NavLink = ({ label, href, step }: NavLinkProps) => {
   // Hooks
   const { MOTION } = useMayckon()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
-  const Comp = isInternalRoute(href) ? Link : 'a'
+  const { pathname, hash } = useLocation()
+  const internal = isInternalRoute(href)
+  const to = isHashRoute(href) ? `/${href}` : href
+  const active =
+    href === '/'
+      ? pathname === '/' && !hash
+      : isHashRoute(href)
+        ? pathname === '/' && hash === href
+        : pathname === href || pathname.startsWith(`${href}/`)
+  const linkClass = cn(
+    'ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase',
+    active ? 'text-ea-accent' : 'text-ea-ink'
+  )
+  const labelContent = (
+    <span className="ea-roll">
+      <span>{label}</span>
+      <span aria-hidden>{label}</span>
+    </span>
+  )
 
   return (
     <m.li
@@ -868,21 +909,15 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
       animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + step * 0.08, 0.8)}
     >
-      <Comp
-        to={isInternalRoute(href) ? href : undefined}
-        href={isInternalRoute(href) ? undefined : href}
-        aria-current={active ? 'page' : undefined}
-        className={cn(
-          'ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase',
-          active ? 'text-ea-accent' : 'text-ea-ink'
-        )}
-      >
-        {/* The label rolls up on hover to reveal a fresh copy of itself from below */}
-        <span className="ea-roll">
-          <span>{label}</span>
-          <span aria-hidden>{label}</span>
-        </span>
-      </Comp>
+      {internal ? (
+        <Link to={to} aria-current={active ? 'page' : undefined} className={linkClass}>
+          {labelContent}
+        </Link>
+      ) : (
+        <a href={href} aria-current={active ? 'page' : undefined} className={linkClass}>
+          {labelContent}
+        </a>
+      )}
     </m.li>
   )
 }
@@ -945,7 +980,7 @@ const HeroNavbar = () => {
           animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
         >
-          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon="up-right" />}
+          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon="up-right" target="_blank" />}
         </m.div>
       </nav>
     </header>
@@ -1568,20 +1603,20 @@ const FeaturedBook = () => {
             ))}
           </m.span>
         </m.span>
-        <m.a
-          href={BOOK_CARD.href}
-          aria-label={`Read about ${book.title}`}
+        <m.span
           className="ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2"
           initial={{ transform: 'scale(0) rotate(-90deg)' }}
           animate={started ? { transform: 'scale(1) rotate(0deg)' } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.7, 0.7)}
         >
-          {/* The same tilted arrow disc as the CONTACT button, swapping its arrow when the book is hovered */}
-          <span className="ea-cta-mark ea-cta-diagonal">
-            <ArrowUpRightIcon aria-hidden className="ea-cta-arrow ea-cta-arrow-out" strokeWidth={2} />
-            <ArrowUpRightIcon aria-hidden className="ea-cta-arrow ea-cta-arrow-in" strokeWidth={2} />
-          </span>
-        </m.a>
+          <Link to={isHashRoute(BOOK_CARD.href) ? `/${BOOK_CARD.href}` : BOOK_CARD.href} aria-label={`Read about ${book.title}`} className="block">
+            {/* The same tilted arrow disc as the CONTACT button, swapping its arrow when the book is hovered */}
+            <span className="ea-cta-mark ea-cta-diagonal">
+              <ArrowUpRightIcon aria-hidden className="ea-cta-arrow ea-cta-arrow-out" strokeWidth={2} />
+              <ArrowUpRightIcon aria-hidden className="ea-cta-arrow ea-cta-arrow-in" strokeWidth={2} />
+            </span>
+          </Link>
+        </m.span>
       </figcaption>
     </figure>
   )
@@ -1603,7 +1638,8 @@ const HeroSection = () => {
   const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useMayckon()
 
   // States
-  const [opened, setOpened] = useState(false)
+  const [skipSplash] = useState(() => hasPlayedIntroSplash || Boolean(typeof window !== 'undefined' && window.location.hash))
+  const [opened, setOpened] = useState(skipSplash)
   const [spotReady, setSpotReady] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
 
@@ -1657,6 +1693,7 @@ const HeroSection = () => {
   useEffect(() => {
     if (!started) return
 
+    hasPlayedIntroSplash = true
     const timer = window.setTimeout(() => setSpotReady(true), spotlight.readyAfter * 1000)
 
     return () => window.clearTimeout(timer)
@@ -1734,7 +1771,7 @@ const HeroSection = () => {
     >
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
+      {!prefersReduced && !skipSplash && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
         <HeroNavbar />
@@ -2305,7 +2342,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 
 .ea-name-first {
-  font-size: 27.4cqw;
+  font-size: 22.4cqw;
   margin-left: -0.039em;
 }
 
@@ -2517,7 +2554,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(290 * var(--ea-u));
+    font-size: calc(230 * var(--ea-u));
   }
 
   .ea-name-last {

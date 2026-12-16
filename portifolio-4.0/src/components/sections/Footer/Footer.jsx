@@ -2,11 +2,18 @@ import { useMayckon } from '../../../context/MayckonContext'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 
-const isInternalRoute = (href) => !href.startsWith('#') && !href.startsWith('http')
+const isHashRoute = (href = '') => href.startsWith('#')
+const isInternalRoute = (href = '') => href.startsWith('/') || isHashRoute(href)
 
 export function Footer() {
   const { BRAND, FOOTER, SOCIAL_LINKS } = useMayckon()
   const year = new Date().getFullYear()
+
+  const navLinks = [
+    ...FOOTER.links,
+    ...(FOOTER.legal?.privacyPolicy ? [{ label: 'Política de Privacidade', href: FOOTER.legal.privacyPolicy }] : []),
+    ...(FOOTER.legal?.termsOfUse ? [{ label: 'Termos de Uso', href: FOOTER.legal.termsOfUse }] : []),
+  ]
 
   return (
     <footer className="ea-footer bg-ea-page text-ea-ink" aria-label="Rodapé">
@@ -27,17 +34,20 @@ export function Footer() {
           <nav className="ea-footer-nav" aria-label="Navegação do rodapé">
             <p className="ea-footer-nav-label">Navegação</p>
             <ul className="ea-footer-links">
-              {FOOTER.links.map((link) => {
-                const Comp = isInternalRoute(link.href) ? Link : 'a'
+              {navLinks.map((link) => {
+                const internal = isInternalRoute(link.href)
+                const to = isHashRoute(link.href) ? `/${link.href}` : link.href
                 return (
                   <li key={link.label}>
-                    <Comp
-                      to={isInternalRoute(link.href) ? link.href : undefined}
-                      href={isInternalRoute(link.href) ? undefined : link.href}
-                      className="ea-footer-link"
-                    >
-                      {link.label}
-                    </Comp>
+                    {internal ? (
+                      <Link to={to} className="ea-footer-link">
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a href={link.href} className="ea-footer-link">
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 )
               })}

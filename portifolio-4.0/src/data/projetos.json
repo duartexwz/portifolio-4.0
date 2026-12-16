@@ -24,7 +24,7 @@
       "descricao": "Criei uma experiencia mobile-first onde as clientes escolhem o modelo, o dia e o horário, pagam o sinal de 50% por Pix ou cartão e acompanham seus agendamentos, enquanto a administradora gerencia tudo em um painel próprio.",
       "entregas": ["Catálogo de modelos com fotos otimizadas e armazenadas no Cloudflare R2","Reserva com grade semanal, bloqueios de datas e regra de nao colisao de horarios","Pagamento do sinal via Mercado Pago (Checkout Bricks) com webhook validado por assinatura HMAC","Painel administrativo com agenda, catálogo, clientes, mensagens e equipe","Notificacoes Web Push, chat entre admin e cliente e recuperacao de senha por e-mail","API com 243 testes automatizados e deploy em Vercel ou Docker"]
     },
-    "links": {"producao": "https://agendamento-nails-dev.vercel.app/","repositorio": "https://github.com/duartexwz/anaclara-nails","figma": ""},
+    "links": {"producao": "https://ana-clara-nails.vercel.app/","repositorio": "https://github.com/duartexwz/anaclara-nails","figma": ""},
     "destaque": true,
     "principal": false
   },
@@ -279,7 +279,7 @@
       ]
     },
     "links": {
-      "producao": "https://portifolio-3.vercel.app",
+      "producao": "https://mayckondev-1.vercel.app",
       "repositorio": "https://github.com/duartexwz/portifolio-3.0",
       "figma": ""
     },

@@ -33,7 +33,6 @@ export function NotchedProjectCard({
   const handleClick = (e) => {
     if (onClick) {
       onClick(e)
-      e.preventDefault()
     }
   }
 

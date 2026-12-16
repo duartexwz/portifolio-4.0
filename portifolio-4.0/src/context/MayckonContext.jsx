@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import { useReducedMotion } from "motion/react";
 
-export const EASE = [0.16, 1, 0.3, 1];
+const EASE = [0.16, 1, 0.3, 1];
 
 export const DEFAULT_MOTION = {
     delays: { nav: 0, first: 0.1, last: 0.25, portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
@@ -25,19 +25,12 @@ export const DEFAULT_SPLASH = {
     fontTimeout: 1.2
 };
 
-export const MEDIA = {
-    finePointer: "(hover: hover) and (pointer: fine)",
-    composition: "(min-width: 1024px) and (min-aspect-ratio: 5/4)",
-    reducedMotion: "(prefers-reduced-motion: reduce)"
-};
-
 export const EMPTY_LETTER = {
     eyebrow: "", greeting: "", stamp: "", postmark: "", seal: "", sealing: "", messages: [], counter: ""
 };
 
 export const MayckonContext = createContext(null);
 export const IntroContext = createContext(true);
-export const OnScreenContext = createContext(true);
 
 export const useMayckon = () => {
     const value = useContext(MayckonContext);
@@ -52,7 +45,6 @@ export const useReduce = () => {
 };
 
 export const useIntroStarted = () => useContext(IntroContext);
-export const useHeroOnScreen = () => useContext(OnScreenContext);
 
 export const reveal = (reduceMotion, delay, duration = 1) => {
     return reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE };

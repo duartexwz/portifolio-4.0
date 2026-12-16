@@ -1,13 +1,11 @@
 import { m } from 'motion/react'
 import { useMayckon, useReduce, reveal } from '../../../context/MayckonContext'
-import { useNavigate } from 'react-router-dom'
 import InkButton from '../../ui/InkButton/InkButton'
 import NotchedProjectCard from '../../ui/NotchedProjectCard/NotchedProjectCard'
 
 export default function ProjetosDestaques() {
   const { PROJECTS } = useMayckon()
   const reduceMotion = useReduce()
-  const navigate = useNavigate()
 
   const destaqueProjects = (PROJECTS?.items ?? []).slice(0, 4)
 
@@ -26,7 +24,6 @@ export default function ProjetosDestaques() {
               to="/projetos"
               icon="up-right"
             />
-
           </div>
         </div>
 
@@ -47,10 +44,6 @@ export default function ProjetosDestaques() {
                 badge={project.categoria}
                 tags={project.tecnologias}
                 surface="var(--color-ea-page)"
-                onClick={(e) => {
-                  navigate(`/projeto/${project.slug}`)
-                  e.preventDefault()
-                }}
               />
             </m.div>
           ))}

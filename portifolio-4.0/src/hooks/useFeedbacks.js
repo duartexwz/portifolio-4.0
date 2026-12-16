@@ -86,5 +86,5 @@ export function useFeedbacks() {
     };
   }, [recarregar, salvarEAtualizar]);
 
-  return { feedbacks, loading, recarregar };
+  return { feedbacks, loading };
 }

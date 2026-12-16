@@ -28,8 +28,16 @@ export const InkButton = ({
     </>
   );
 
-  // 1. Rota interna via prop `to` ou `href` começando com "/" (sem target="_blank")
-  const internalRoute = to || (href && href.startsWith("/") && target !== "_blank" ? href : null);
+  // 1. Rota interna via prop `to` ou `href` começando com "/" ou "#" (sem target="_blank")
+  const internalRoute =
+    to ||
+    (href && target !== "_blank"
+      ? href.startsWith("#")
+        ? `/${href}`
+        : href.startsWith("/")
+          ? href
+          : null
+      : null);
 
   if (internalRoute) {
     return (
