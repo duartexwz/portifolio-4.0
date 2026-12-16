@@ -92,3 +92,5 @@ export function App() {
 }
 
 export default App;
+
+// Build fix: force new asset hashes to clear Vercel CDN cache (empty JS/CSS issue)
