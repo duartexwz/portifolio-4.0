@@ -15,16 +15,16 @@ const CATEGORIAS_PROJETO = [
 ];
 
 const BENEFICIOS = [
-  'Levam menos de 2 minutos',
-  'Avaliação pública após a aprovação',
+  'Leva menos de 2 minutos',
+  'Publicação imediata na página de feedbacks',
   'Seus dados não são compartilhados',
 ];
 
 const ESTADO_INICIAL = {
-  nome: '',
+  cliente: '',
   cargo: '',
   categoria: '',
-  projeto: '',
+  projeto_slug: '',
   avaliacao: 0,
   comentario: '',
 };
@@ -43,35 +43,36 @@ export function FeedbackForm() {
 
   // Gera as iniciais dinamicamente igual ao circle-profile do FeedBackCard
   const iniciais = useMemo(() => {
-    const partes = form.nome.trim().split(/\s+/).filter(Boolean);
+    const partes = form.cliente.trim().split(/\s+/).filter(Boolean);
     if (partes.length === 0) return 'CL';
     if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
     return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
-  }, [form.nome]);
+  }, [form.cliente]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
     setErrorMsg('');
 
-    if (!form.nome.trim() || form.avaliacao < 1 || !form.comentario.trim()) {
+    if (!form.cliente.trim() || form.avaliacao < 1 || !form.comentario.trim()) {
       setStatus('error');
       setErrorMsg('Preencha o nome, a avaliação em estrelas e o seu depoimento.');
       return;
     }
 
-    const projetoFormatado = [form.categoria, form.projeto.trim()]
-      .filter(Boolean)
-      .join(' · ');
-
     try {
       const { error } = await supabase.from('feedbacks').insert([
         {
-          nome: form.nome.trim(),
-          cargo: form.cargo.trim() || null,
+          cliente: form.cliente.trim(),
+          iniciais,
           avaliacao: form.avaliacao,
+          categoria: form.categoria || null,
           comentario: form.comentario.trim(),
-          projeto_slug: projetoFormatado || null,
+          projeto_slug: form.projeto_slug.trim() || null,
+          cargo: form.cargo.trim() || null,
+          principal: false,
+          destaque: false,
+          aprovado: true,
         },
       ]);
 
@@ -142,8 +143,8 @@ export function FeedbackForm() {
                   Avaliação enviada com sucesso!
                 </h3>
                 <p className="mt-2 text-sm text-[var(--color-ea-muted)]">
-                  Obrigado pela parceria. Assim que aprovado, seu depoimento
-                  aparecerá junto aos demais feedbacks.
+                  Obrigado pela parceria! Seu depoimento já foi registrado e
+                  está disponível na lista de feedbacks.
                 </p>
                 <button
                   type="button"
@@ -211,19 +212,22 @@ export function FeedbackForm() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label
-                      htmlFor="fb-nome"
+                      htmlFor="fb-cliente"
                       className="text-xs font-semibold text-[var(--color-ea-ink)]"
                     >
                       Nome: <span className="text-[var(--color-ea-accent)]">*</span>
                     </label>
                     <input
-                      id="fb-nome"
-                      name="nome"
+                      id="fb-cliente"
+                      name="cliente"
                       type="text"
                       required
-                      value={form.nome}
+                      value={form.cliente}
                       onChange={(ev) =>
-                        setForm((atual) => ({ ...atual, nome: ev.target.value }))
+                        setForm((atual) => ({
+                          ...atual,
+                          cliente: ev.target.value,
+                        }))
                       }
                       placeholder="Nome do cliente ou da empresa..."
                       className="w-full rounded-xl border border-[var(--color-ea-ink)]/12 bg-[var(--color-ea-page)]/70 px-3.5 py-2.5 text-sm text-[var(--color-ea-ink)] placeholder:text-[var(--color-ea-muted)]/70 transition focus:border-[var(--color-ea-accent)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-ea-accent)]/20"
@@ -235,7 +239,7 @@ export function FeedbackForm() {
                       htmlFor="fb-cargo"
                       className="text-xs font-semibold text-[var(--color-ea-ink)]"
                     >
-                      Digite o seu cargo:
+                      Cargo / Empresa:
                     </label>
                     <input
                       id="fb-cargo"
@@ -245,7 +249,7 @@ export function FeedbackForm() {
                       onChange={(ev) =>
                         setForm((atual) => ({ ...atual, cargo: ev.target.value }))
                       }
-                      placeholder="Digite seu cargo na empresa ou como autônomo..."
+                      placeholder="Ex: Fundador · JpCroco Store"
                       className="w-full rounded-xl border border-[var(--color-ea-ink)]/12 bg-[var(--color-ea-page)]/70 px-3.5 py-2.5 text-sm text-[var(--color-ea-ink)] placeholder:text-[var(--color-ea-muted)]/70 transition focus:border-[var(--color-ea-accent)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-ea-accent)]/20"
                     />
                   </div>
@@ -287,16 +291,16 @@ export function FeedbackForm() {
                     </label>
                     <input
                       id="fb-projeto"
-                      name="projeto"
+                      name="projeto_slug"
                       type="text"
-                      value={form.projeto}
+                      value={form.projeto_slug}
                       onChange={(ev) =>
                         setForm((atual) => ({
                           ...atual,
-                          projeto: ev.target.value,
+                          projeto_slug: ev.target.value,
                         }))
                       }
-                      placeholder="Ex: Loja Virtual, Sistema de Agendamento."
+                      placeholder="Ex: Loja Virtual, Sistema de Agendamento"
                       className="w-full rounded-xl border border-[var(--color-ea-ink)]/12 bg-[var(--color-ea-page)]/70 px-3.5 py-2.5 text-sm text-[var(--color-ea-ink)] placeholder:text-[var(--color-ea-muted)]/70 transition focus:border-[var(--color-ea-accent)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-ea-accent)]/20"
                     />
                   </div>
@@ -335,7 +339,7 @@ export function FeedbackForm() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h4 className="truncate text-sm font-semibold text-[var(--color-ea-ink)]">
-                      {form.nome.trim() || 'Seu nome aparecerá aqui'}
+                      {form.cliente.trim() || 'Seu nome aparecerá aqui'}
                     </h4>
                     <p className="truncate text-xs text-[var(--color-ea-muted)]">
                       {form.cargo.trim() || 'Cargo ou empresa'}
