@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { useFeedbacks } from '../../../hooks/useFeedbacks'
+import InkButton from '../../ui/InkButton/InkButton'
 import './Feedback.css'
 
 export function Feedback({ limit = 3, showAll = false }) {
