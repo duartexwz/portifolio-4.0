@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { domAnimation, LazyMotion } from "motion/react";
 import {
   DEFAULT_MOTION,
@@ -18,7 +19,7 @@ import TermsOfUse from "./components/sections/TermsOfUse/TermsOfUse";
 import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 import Feedbacks from "./pages/Feedbacks/Feedbacks";
 import LegalConsentModal from "./components/ui/LegalConsentModal/LegalConsentModal";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useStaticData } from "./hooks/useStaticData";
 
 export function App() {
@@ -75,6 +76,7 @@ export function App() {
       <LazyMotion features={domAnimation}>
         <LegalConsentModal />
         <Router>
+          <ScrollToTop />
           <Routes>
             <Route path='/' element={<Hero />} />
             <Route path='/projeto/:slug' element={<ProjectDetail />} />
@@ -92,5 +94,14 @@ export function App() {
 }
 
 export default App;
+
+// Scroll to top on route change so navigation is visibly immediate without reload
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 // Build fix: force new asset hashes to clear Vercel CDN cache (empty JS/CSS issue)

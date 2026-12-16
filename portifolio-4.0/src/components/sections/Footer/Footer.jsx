@@ -13,7 +13,7 @@ export function Footer() {
       <div className="ea-wrap">
         <div className="ea-footer-top">
           <div className="ea-footer-brand-col">
-            <a href={BRAND.href} className="ea-footer-brand font-ea-display">{BRAND.name}</a>
+            <Link to="/" className="ea-footer-brand font-ea-display">{BRAND.name}</Link>
             <p className="ea-footer-note">{FOOTER.note}</p>
             <div className="ea-footer-socials">
               {SOCIAL_LINKS.map((link) => (
