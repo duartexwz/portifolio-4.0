@@ -2512,14 +2512,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(302 * var(--ea-u));
+    font-size: calc(290 * var(--ea-u));
   }
 
   .ea-name-last {
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.05em;
     margin: 0;
-    font-size: calc(225 * var(--ea-u));
+    font-size: calc(215 * var(--ea-u));
   }
 
   .ea-figure::after {

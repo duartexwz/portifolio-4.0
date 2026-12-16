@@ -1,9 +1,11 @@
 import { m } from 'motion/react'
+import { useNavigate } from 'react-router-dom'
 import { useFeedbacks } from '../../../hooks/useFeedbacks'
 import './Feedback.css'
 
 export function Feedback({ limit = 3, showAll = false }) {
   const { feedbacks, loading } = useFeedbacks()
+  const navigate = useNavigate()
 
   const exibidos = showAll ? feedbacks : feedbacks.slice(0, limit)
   const temMais = feedbacks.length > (showAll ? feedbacks.length : limit)
@@ -75,7 +77,7 @@ export function Feedback({ limit = 3, showAll = false }) {
               type="button"
               className="ea-btn-pill"
               onClick={() => {
-                window.location.href = '/feedbacks'
+                navigate('/feedbacks')
               }}
             >
               <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
