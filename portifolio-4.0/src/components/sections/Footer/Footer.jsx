@@ -2,7 +2,7 @@ import { useMayckon } from '../../../context/MayckonContext'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 
-const isInternalRoute = (href: string) => !href.startsWith('#') && !href.startsWith('http')
+const isInternalRoute = (href) => !href.startsWith('#') && !href.startsWith('http')
 
 export function Footer() {
   const { BRAND, FOOTER, SOCIAL_LINKS } = useMayckon()
