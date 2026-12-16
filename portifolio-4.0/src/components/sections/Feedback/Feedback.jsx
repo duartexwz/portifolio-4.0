@@ -42,10 +42,11 @@ export function Feedback({ limit = 3, showAll = false }) {
           </div>
           {!showAll && (
             <div className="ea-feedback-cta">
-              <Link to="/feedbacks" className="ea-btn-pill">
-                <span className="ea-btn-pill-label">Ver todos os feedbacks</span>
-                <span className="ea-btn-pill-icon" aria-hidden="true">↗</span>
-              </Link>
+              <InkButton
+              label="Ver todos os feedbacks"
+              to="/feedbacks"
+              icon="up-right"
+            />
             </div>
           )}
         </div>

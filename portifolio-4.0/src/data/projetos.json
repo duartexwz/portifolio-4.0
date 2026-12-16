@@ -24,7 +24,7 @@
       "descricao": "Criei uma experiencia mobile-first onde as clientes escolhem o modelo, o dia e o horário, pagam o sinal de 50% por Pix ou cartão e acompanham seus agendamentos, enquanto a administradora gerencia tudo em um painel próprio.",
       "entregas": ["Catálogo de modelos com fotos otimizadas e armazenadas no Cloudflare R2","Reserva com grade semanal, bloqueios de datas e regra de nao colisao de horarios","Pagamento do sinal via Mercado Pago (Checkout Bricks) com webhook validado por assinatura HMAC","Painel administrativo com agenda, catálogo, clientes, mensagens e equipe","Notificacoes Web Push, chat entre admin e cliente e recuperacao de senha por e-mail","API com 243 testes automatizados e deploy em Vercel ou Docker"]
     },
-    "links": {"producao": "https://ana-clara-nails.vercel.app/","repositorio": "https://github.com/duartexwz/anaclara-nails","figma": ""},
+    "links": {"producao": "https://ana-clara-nails.vercel.app/","repositorio": "https://github.com/duartexwz/anaclara-nails","figma": ""}, "admin": "nail.public@gmail.com", "senha": "Admin@123",
     "destaque": true,
     "principal": false
   },
@@ -53,7 +53,7 @@
       "descricao": "Desenvolvi um sistema web que separa o fluxo publico (solicitacao sem login) do fluxo interno (painel, agenda e administracao), com API FastAPI, autenticacao segura por cookies e ambiente Docker para homologacao.",
       "entregas": ["Formulario publico de solicitacao de reserva para profissionais externos","Painel interno, agenda e administracao de usuarios, espacos e recursos","Calendario publico sem sidebar, pensado para monitores da equipe de TI/operacao","Aprovacao, reprovacao e pedido de ajuste com historico e e-mail de notificacao ao solicitante","Autenticacao com JWT em cookies HttpOnly, refresh de sessao e protecao CSRF","Ambiente Docker Compose com frontend, API, PostgreSQL e Mailpit"]
     },
-    "links": {"producao": "https://sistema-agendamento-coffito.vercel.app/","repositorio": "https://github.com/duartexwz/sistema-agendamento-coffito","figma": ""},
+    "links": {"producao": "https://sistema-agendamento-coffito.vercel.app/","repositorio": "https://github.com/duartexwz/sistema-agendamento-coffito","figma": ""}, "admin": "admin.public@gmail.com", "senha": "Admin@123",
     "destaque": true,
     "principal": true
   },
@@ -82,7 +82,7 @@
       "descricao": "Construi uma loja virtual responsiva com FastAPI e React, integrada ao Mercado Pago (Payment Brick com Pix), ao SuperFrete e Melhor Envio, com confirmacao de pagamento por webhook e polling e um painel admin completo.",
       "entregas": ["Catologo com variantes de cor x tamanho, galeria de imagens e sacola por usuario","Calculo de frete por CEP com SuperFrete e fallback no Melhor Envio","Pagamento com Pix e QR Code, confirmacao por webhook HMAC e baixa automatica de estoque","Painel admin com gestao de produtos, pedidos, etiqueta de envio e rastreio","Notificacoes push no aparelho do admin a cada novo pedido","Area do cliente com historico de compras e rastreio em tempo real"]
     },
-    "links": {"producao": "https://jpcroco-portifolio.vercel.app/","repositorio": "https://github.com/duartexwz/JpCroco","figma": ""},
+    "links": {"producao": "https://jpcroco-portifolio.vercel.app/","repositorio": "https://github.com/duartexwz/JpCroco","figma": ""}, "admin": "jpCroco.public@gmail.com", "senha": "Admin@123",
     "destaque": true,
     "principal": false
   },
@@ -169,7 +169,7 @@
       "descricao": "Desenvolvi uma API Express com persistência em JSON (local e Docker) que passa a usar Redis via Vercel KV em produção, e um front-end em HTML, CSS e JavaScript puro com página pública e painel administrativo.",
       "entregas": ["Calendário com FullCalendar e página pública de agendamento","Controle automático de vagas: decrementa ao confirmar, devolve ao remover e marca sessões como Lotado","Painel administrativo com login para gerir profissionais, sessões e participantes","API REST v1 com testes automatizados (Jest e Supertest)","Persistência em volume Docker e em Vercel KV (Redis) para produção serverless"]
     },
-    "links": {"producao": "https://agendamento-fisioterapia-coffito.vercel.app/","repositorio": "https://github.com/duartexwz/agendamento-fisioterapia-coffito","figma": ""},
+    "links": {"producao": "https://agendamento-fisioterapia-coffito.vercel.app/","repositorio": "https://github.com/duartexwz/agendamento-fisioterapia-coffito","figma": ""}, "admin": "fisioterapia.public@gmail.com", "senha": "Admin@123",
     "destaque": true,
     "principal": false
   },
