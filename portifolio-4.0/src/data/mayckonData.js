@@ -21,12 +21,12 @@ export const HERO_DATA = {
   navLinks: {
     left: [
       { label: "Início", href: "/", active: true },
-      { label: "Sobre", href: "/sobre" },
-      { label: "Serviços", href: "/servicos" },
+      { label: "Sobre", href: "#sobre" },
+      { label: "Serviços", href: "/#servicos" },
     ],
     right: [
-      { label: "Projetos", href: "/projetos" },
-      { label: "Feedback", href: "/feedbacks" },
+      { label: "Projetos", href: "/#projetosDestaques" },
+      { label: "Feedback", href: "/#feedbacks" },
     ],
   },
   navCta: {

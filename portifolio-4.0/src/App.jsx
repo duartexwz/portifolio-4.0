@@ -23,7 +23,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { useStaticData } from "./hooks/useStaticData";
 
 export function App() {
-  const { data: cachedProjetos, loading: carregandoProjetos } = useStaticData(
+  const { data: cachedProjetos } = useStaticData(
     'projetos',
     () => Promise.resolve(projetosData)
   );

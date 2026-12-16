@@ -12,7 +12,7 @@ export default function ProjetosDestaques() {
   const destaqueProjects = (PROJECTS?.items ?? []).slice(0, 3)
 
   return (
-    <section id="projetos-destaques" className="ea-section bg-ea-page text-ea-ink">
+    <section id="projetosDestaques" className="ea-section bg-ea-page text-ea-ink">
       <div className="ea-wrap">
         <div className="ea-projects-head">
           <div className="ea-section-head">
@@ -23,9 +23,10 @@ export default function ProjetosDestaques() {
           <div className="ea-projects-cta">
             <InkButton
               label="Ver todos os projetos"
-              onClick={() => navigate("/projetos")}
+              to="/projetos"
               icon="up-right"
             />
+
           </div>
         </div>
 

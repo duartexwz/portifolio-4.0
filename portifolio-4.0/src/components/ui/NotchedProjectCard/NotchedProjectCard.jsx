@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import './NotchedProjectCard.css'
@@ -27,23 +28,22 @@ export function NotchedProjectCard({
     ? 'grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0'
     : 'transition-transform duration-500'
 
+  const isExternal = typeof href === 'string' && /^(https?:|mailto:|tel:)/.test(href)
+
   const handleClick = (e) => {
     if (onClick) {
       onClick(e)
       e.preventDefault()
-      return
     }
   }
 
-  return (
-    <a
-      href={href}
-      className={cn(
-        'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
-        className,
-      )}
-      onClick={handleClick}
-    >
+  const sharedClassName = cn(
+    'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
+    className,
+  )
+
+  const content = (
+    <>
       <div className="relative">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e8e2d9]">
           <img
@@ -132,7 +132,31 @@ export function NotchedProjectCard({
           ))}
         </ul>
       )}
-    </a>
+    </>
+  )
+
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={sharedClassName}
+        onClick={handleClick}
+      >
+        {content}
+      </a>
+    )
+  }
+
+  return (
+    <Link
+      to={href || '#'}
+      className={sharedClassName}
+      onClick={handleClick}
+    >
+      {content}
+    </Link>
   )
 }
 
