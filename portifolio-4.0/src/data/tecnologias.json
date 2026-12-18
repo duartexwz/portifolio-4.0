@@ -40,16 +40,6 @@
     "projetos": 6
   },
   {
-    "id": 5,
-    "sigla": "TS",
-    "nome": "TypeScript",
-    "categoria": "Front-end",
-    "nivel": "Avançado",
-    "icone": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
-    "ondeUsa": "Tipagem estática e escalabilidade no front-end",
-    "projetos": 3
-  },
-  {
     "id": 6,
     "sigla": "HC",
     "nome": "HTML & CSS",
