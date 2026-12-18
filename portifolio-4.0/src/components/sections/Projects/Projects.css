@@ -11,7 +11,7 @@
 .ea-projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 28px;
+  gap: 42px 28px;
   align-items: start;
 }
 .ea-project-card {
@@ -62,8 +62,8 @@
 .ea-project-title {
   margin: 0;
   font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-weight: 700;
   text-wrap: balance;
 }

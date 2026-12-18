@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import './NotchedProjectCard.css'
@@ -30,25 +31,23 @@ export function NotchedProjectCard({
     ? 'grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0'
     : 'transition-transform duration-500'
 
+  const isExternal = typeof href === 'string' && /^(https?:|mailto:|tel:)/.test(href)
+
   const handleClick = (e) => {
     if (onClick) {
       onClick(e)
-      e.preventDefault()
-      return
     }
   }
 
-  return (
-    <a
-      href={href}
-      className={cn(
-        'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)]',
-        className,
-      )}
-      onClick={handleClick}
-    >
+  const sharedClassName = cn(
+    'group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ea-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ea-page)] gap-6',
+    className,
+  )
+
+  const content = (
+    <>
       <div className="relative">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e8e2d9]">
+        <div className="relative aspect-4/3 overflow-hidden rounded-[28px] bg-[#e8e2d9]">
           <img
             src={image}
             alt={screen ? '' : imageAlt}
@@ -108,10 +107,10 @@ export function NotchedProjectCard({
         <span
           aria-hidden
           className={cn(
-            'absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-[#efe9df] text-[var(--color-ea-ink)] transition-[background-color,color,transform] duration-300 group-hover:scale-105',
+            'absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-[#efe9df] text-(--color-ea-ink) transition-[background-color,color,transform] duration-300 group-hover:scale-105',
             accent
-              ? 'group-hover:bg-[var(--card-accent)] group-hover:text-[var(--card-accent-fg)]'
-              : 'group-hover:bg-[var(--color-ea-accent)] group-hover:text-[var(--color-ea-page)]',
+              ? 'group-hover:bg-(--card-accent) group-hover:text-(--card-accent-fg)'
+              : 'group-hover:bg-(--color-ea-accent) group-hover:text-(--color-ea-page)',
           )}
           style={{
             width: DISC,
@@ -140,7 +139,31 @@ export function NotchedProjectCard({
           )}
         </ul>
       )}
-    </a>
+    </>
+  )
+
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={sharedClassName}
+        onClick={handleClick}
+      >
+        {content}
+      </a>
+    )
+  }
+
+  return (
+    <Link
+      to={href || '#'}
+      className={sharedClassName}
+      onClick={handleClick}
+    >
+      {content}
+    </Link>
   )
 }
 

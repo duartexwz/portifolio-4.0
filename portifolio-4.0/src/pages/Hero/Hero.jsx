@@ -8,7 +8,6 @@ import FAQ from '../../components/sections/FAQ/FAQ';
 import {Technologies} from '@/components/sections/Technologies/Technologies';
 import Footer from '../../components/sections/Footer/Footer';
 import Feedback from '../../components/sections/Feedback/Feedback';
-import FeedbackForm from '../../components/sections/Feedback/FeedbackForm';
 import './Hero.css'
 
 export const Hero = () => {
@@ -32,7 +31,6 @@ export const Hero = () => {
       <About />
       <FAQ />
       <Feedback limit={3} showAll={false} />
-      <FeedbackForm />
       <Footer />
     </>
   );

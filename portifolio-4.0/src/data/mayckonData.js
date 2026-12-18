@@ -1,31 +1,16 @@
 import projetosData from './projetos.json';
 
-export const SEARCH_PARAMS = {
-    keywords: [
-      "desenvolvedor em brasilia",
-      "desenvolvedor full stack",
-      "desenvolvedor back end",
-      "programador",
-      "desenvolvedor python",
-      "desenvolvedor react",
-      "desenvolvedor python brasilia",
-      "desenvolvedor full stack brasilia",
-    ],
-    description:
-      "Busque por: desenvolvedor em brasilia, desenvolvedor full stack, desenvolvedor back end, programador e mais",
-};
-
 export const HERO_DATA = {
-  brand: { name: "MAYCKON.", href: "#top" },
+  brand: { name: "MAYCKON.", href: "/" },
   navStatus: { label: "Disponível", detail: "Entre em contato" },
   navLinks: {
     left: [
-      { label: "Início", href: "#top", active: true },
+      { label: "Início", href: "/" },
       { label: "Sobre", href: "#sobre" },
       { label: "Serviços", href: "#servicos" },
     ],
     right: [
-      { label: "Projetos", href: "#projetos-destaques" },
+      { label: "Projetos", href: "#projetosDestaques" },
       { label: "Feedback", href: "#feedback" },
     ],
   },
@@ -35,7 +20,7 @@ export const HERO_DATA = {
   },
   name: { first: "Mayckon", last: "Duarte" },
   intro: {
-    roles: ["Engenheiro de Software", "Desenvolvedor Full-Stack"],
+    roles: ["Engenheiro de Software", "Desenvolvedor Full Stack"],
     headline: ["Construindo sistemas web, ", "APIs e arquitetura escalável."],
     description:
       "Soluções sob medida com Python, FastAPI, React e PostgreSQL - do planejamento de banco de dados ao deploy em produção.",
@@ -46,7 +31,7 @@ export const HERO_DATA = {
     width: 1072,
     height: 1336,
   },
-  bookCard: { href: "#projetos", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
+  bookCard: { href: "/projetos", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
   books: [
     {
       label: "Case Institucional",
@@ -156,7 +141,7 @@ export const HERO_DATA = {
     title: "O que dizem sobre meu trabalho",
     description:
       "Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.",
-    cta: { label: "Ver todos os feedbacks", href: "https://mayckondev.vercel.app/feedbacks" },
+    cta: { label: "Ver todos os feedbacks", href: "/feedbacks" },
     items: [
       {
         quote:
@@ -225,8 +210,9 @@ export const HERO_DATA = {
     note: "Criando experiências digitais com design e tecnologia.",
     copyright: "© 2026 Mayckon Duarte. Todos os direitos reservados.",
     links: [
-      { label: "Home", href: "#top" },
+      { label: "Home", href: "/" },
       { label: "Todos os Projetos", href: "/projetos" },
+      { label: "Feedbacks", href: "/feedbacks" },
     ],
     legal: {
       privacyPolicy: "/politica-de-privacidade",

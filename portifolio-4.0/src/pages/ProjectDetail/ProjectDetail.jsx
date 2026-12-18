@@ -1,14 +1,13 @@
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import InkButton from '../../components/ui/InkButton/InkButton'
 import Navbar from '../../components/layout/Navbar/Navbar'
 import Footer from '../../components/sections/Footer/Footer'
 import projetosData from '../../data/projetos.json'
-import './ProjectDetail.css'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const navigate = useNavigate()
   const projectData = projetosData.find((p) => p.slug === slug)
+  const projectTitle = projectData?.title || projectData?.titulo
 
   if (!projectData) {
     return (
@@ -17,7 +16,7 @@ export default function ProjectDetail() {
         <div className="min-h-[70vh] bg-ea-page text-ea-ink p-8 flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-ea-display font-bold mb-3">Projeto não encontrado</h2>
           <p className="text-ea-muted mb-6">O projeto solicitado não existe ou foi removido.</p>
-          <InkButton label="Voltar aos projetos" onClick={() => navigate("/projetos")} icon="up-right" />
+          <InkButton label="Voltar aos projetos" to="/projetos" icon="up-right" />
         </div>
         <Footer />
       </>
@@ -47,7 +46,7 @@ export default function ProjectDetail() {
               <div className="rounded-2xl overflow-hidden bg-white border border-black/10 shadow-lg">
                 <img
                   src={projectData.image}
-                  alt={projectData.titulo}
+                  alt={projectTitle}
                   className="w-full h-[340px] object-cover object-top"
                 />
                 <div className="px-5 py-3.5 bg-[#efe9df] border-t border-black/5 flex items-center justify-between">
@@ -116,7 +115,7 @@ export default function ProjectDetail() {
 
               {/* !text-ea-ink garante que nenhum CSS externo esconda o H1 */}
               <h1 className="text-3xl sm:text-5xl font-ea-display font-extrabold tracking-tight !text-ea-ink leading-[1.1] mb-4">
-                {projectData.titulo}
+                {projectTitle}
               </h1>
 
               <p className="text-ea-muted text-lg leading-relaxed mb-8">

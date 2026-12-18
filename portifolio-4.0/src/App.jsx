@@ -18,28 +18,31 @@ import PrivacyPolicy from "./components/sections/PrivacyPolicy/PrivacyPolicy";
 import TermsOfUse from "./components/sections/TermsOfUse/TermsOfUse";
 import ProjectDetail from "./pages/ProjectDetail/ProjectDetail";
 import Feedbacks from "./pages/Feedbacks/Feedbacks";
+import Navbar from "./components/layout/Navbar/Navbar";
+import Footer from "./components/sections/Footer/Footer";
+import InkButton from "./components/ui/InkButton/InkButton";
 import LegalConsentModal from "./components/ui/LegalConsentModal/LegalConsentModal";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import { useStaticData } from "./hooks/useStaticData";
+
+const PageLayout = ({ children }) => (
+  <>
+    <Navbar />
+    <main>{children}</main>
+    <Footer />
+  </>
+);
+
+const NotFound = () => (
+  <PageLayout>
+    <section className="min-h-[70vh] bg-ea-page text-ea-ink p-8 flex flex-col items-center justify-center text-center">
+      <h1 className="text-3xl font-ea-display font-bold mb-3">Página não encontrada</h1>
+      <p className="text-ea-muted mb-6">O endereço solicitado não existe ou foi movido.</p>
+      <InkButton label="Voltar ao início" to="/" icon="up-right" />
+    </section>
+  </PageLayout>
+);
 
 export function App() {
-  const { data: cachedProjetos, loading: carregandoProjetos } = useStaticData(
-    'projetos',
-    () => Promise.resolve(projetosData)
-  );
-  const { data: cachedTecnologias } = useStaticData(
-    'tecnologias',
-    () => Promise.resolve(tecnologiasData)
-  );
-  const { data: cachedFaq } = useStaticData(
-    'faq',
-    () => Promise.resolve(faqData)
-  );
-
-  const projetosList = Array.isArray(cachedProjetos)
-    ? cachedProjetos
-    : (HERO_DATA.projects?.items ?? []);
-
   const value = {
     BRAND: HERO_DATA.brand,
     NAV_LINKS: HERO_DATA.navLinks,
@@ -52,7 +55,7 @@ export function App() {
     CONTACT: HERO_DATA.contact,
     FOOTER: HERO_DATA.footer,
     TESTIMONIALS: HERO_DATA.testimonials,
-    FAQ: cachedFaq ?? HERO_DATA.faq,
+    FAQ: faqData ?? HERO_DATA.faq,
     IMAGES: { portrait: HERO_DATA.portrait },
     BOOKS: HERO_DATA.books,
     BOOK_CARD: HERO_DATA.bookCard,
@@ -61,9 +64,9 @@ export function App() {
       title: HERO_DATA.projects?.title ?? 'Projetos',
       description: HERO_DATA.projects?.description ?? '',
       cta: HERO_DATA.projects?.cta ?? { label: 'Ver todos os projetos', href: '/projetos' },
-      items: projetosList,
+      items: Array.isArray(projetosData) ? projetosData : (HERO_DATA.projects?.items ?? []),
     },
-    TECNOLOGIAS: cachedTecnologias ?? HERO_DATA.tecnologias,
+    TECNOLOGIAS: tecnologiasData ?? HERO_DATA.tecnologias,
     LETTER: HERO_DATA.letter ?? EMPTY_LETTER,
     SOCIAL_LINKS: HERO_DATA.socialLinks,
     MOTION: DEFAULT_MOTION,
@@ -74,18 +77,19 @@ export function App() {
   return (
     <MayckonContext.Provider value={value}>
       <LazyMotion features={domAnimation}>
-        <LegalConsentModal />
         <Router>
+          <LegalConsentModal />
           <ScrollToTop />
           <Routes>
             <Route path='/' element={<Hero />} />
             <Route path='/projeto/:slug' element={<ProjectDetail />} />
-            <Route path='/sobre' element={<About />} />
-            <Route path='/servicos' element={<Services />} />
+            <Route path='/sobre' element={<PageLayout><About /></PageLayout>} />
+            <Route path='/servicos' element={<PageLayout><Services /></PageLayout>} />
             <Route path='/projetos' element={<Projects />} />
-            <Route path='/politica-de-privacidade' element={<PrivacyPolicy />} />
-            <Route path='/termos-de-uso' element={<TermsOfUse />} />
+            <Route path='/politica-de-privacidade' element={<PageLayout><PrivacyPolicy /></PageLayout>} />
+            <Route path='/termos-de-uso' element={<PageLayout><TermsOfUse /></PageLayout>} />
             <Route path='/feedbacks' element={<Feedbacks />} />
+            <Route path='*' element={<NotFound />} />
           </Routes>
         </Router>
       </LazyMotion>
@@ -95,13 +99,30 @@ export function App() {
 
 export default App;
 
-// Scroll to top on route change so navigation is visibly immediate without reload
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      const id = hash.replace('#', '');
+      let attempts = 0;
+      let timerId = null;
+      const scrollToHash = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (attempts < 20) {
+          attempts += 1;
+          timerId = window.setTimeout(scrollToHash, 50);
+        }
+      };
+      scrollToHash();
+      return () => {
+        if (timerId !== null) window.clearTimeout(timerId);
+      };
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, hash, key]);
   return null;
 };
-
-// Build fix: force new asset hashes to clear Vercel CDN cache (empty JS/CSS issue)

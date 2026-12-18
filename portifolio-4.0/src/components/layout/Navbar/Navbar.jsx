@@ -1,16 +1,37 @@
 import { m } from 'motion/react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { reveal, useMayckon, useIntroStarted, useReduce } from '../../../context/MayckonContext'
 import InkButton from '../../ui/InkButton/InkButton'
 import './Navbar.css'
 
-const isInternalRoute = (href) => !href.startsWith('#') && !href.startsWith('http')
+const isHashRoute = (href = '') => href.startsWith('#')
+const isInternalRoute = (href = '') => href.startsWith('/') || isHashRoute(href)
 
-const NavLink = ({ label, href, active = false, step }) => {
+const isRouteActive = (href, pathname, hash) => {
+  if (href === '/') return pathname === '/' && !hash
+  if (isHashRoute(href)) return pathname === '/' && hash === href
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+const NavLink = ({ label, href, step }) => {
   const { MOTION } = useMayckon()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
-  const Comp = isInternalRoute(href) ? Link : 'a'
+  const { pathname, hash } = useLocation()
+  const internal = isInternalRoute(href)
+  const to = isHashRoute(href) ? `/${href}` : href
+  const active = isRouteActive(href, pathname, hash)
+
+  const linkClass = `ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase ${
+    active ? 'text-ea-accent' : 'text-ea-ink'
+  }`
+
+  const labelContent = (
+    <span className='ea-roll'>
+      <span>{label}</span>
+      <span aria-hidden>{label}</span>
+    </span>
+  )
 
   return (
     <m.li
@@ -18,19 +39,15 @@ const NavLink = ({ label, href, active = false, step }) => {
       animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + step * 0.08, 0.8)}
     >
-      <Comp
-        to={isInternalRoute(href) ? href : undefined}
-        href={isInternalRoute(href) ? undefined : href}
-        aria-current={active ? 'page' : undefined}
-        className={`ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase ${
-          active ? 'text-ea-accent' : 'text-ea-ink'
-        }`}
-      >
-        <span className='ea-roll'>
-          <span>{label}</span>
-          <span aria-hidden>{label}</span>
-        </span>
-      </Comp>
+      {internal ? (
+        <Link to={to} aria-current={active ? 'page' : undefined} className={linkClass}>
+          {labelContent}
+        </Link>
+      ) : (
+        <a href={href} aria-current={active ? 'page' : undefined} className={linkClass}>
+          {labelContent}
+        </a>
+      )}
     </m.li>
   )
 }
@@ -89,16 +106,6 @@ export const Navbar = () => {
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
         >
           {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' target='_blank' />}
-        </m.div>
-
-        <m.div
-          className='ea-nav-legal'
-          initial={{ opacity: 0, transform: 'translateY(8px)' }}
-          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + (right.length + 1) * 0.08, 0.8)}
-        >
-          <NavLink label="Política de Privacidade" href={"/politica-de-privacidade"} />
-          <NavLink label="Termos de Uso" href={"/termos-de-uso"} />
         </m.div>
       </nav>
     </header>

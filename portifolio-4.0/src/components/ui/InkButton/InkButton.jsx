@@ -1,9 +1,11 @@
+import { Link } from "react-router-dom";
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import "./InkButton.css";
 
 export const InkButton = ({
   label,
   icon = "right",
+  to,
   href,
   target,
   disabled = false,
@@ -26,6 +28,31 @@ export const InkButton = ({
     </>
   );
 
+  // 1. Rota interna via prop `to` ou `href` começando com "/" ou "#" (sem target="_blank")
+  const internalRoute =
+    to ||
+    (href && target !== "_blank"
+      ? href.startsWith("#")
+        ? `/${href}`
+        : href.startsWith("/")
+          ? href
+          : null
+      : null);
+
+  if (internalRoute) {
+    return (
+      <Link
+        to={internalRoute}
+        className={classes}
+        onClick={onClick}
+        {...props}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  // 2. Link externo ou âncora (#...)
   if (href) {
     return (
       <a
@@ -33,6 +60,7 @@ export const InkButton = ({
         target={target}
         rel={target === "_blank" ? "noopener noreferrer" : undefined}
         className={classes}
+        onClick={onClick}
         {...props}
       >
         {content}
@@ -40,6 +68,7 @@ export const InkButton = ({
     );
   }
 
+  // 3. Botão padrão
   return (
     <button
       type="button"

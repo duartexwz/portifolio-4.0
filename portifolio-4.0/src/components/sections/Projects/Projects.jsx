@@ -1,14 +1,14 @@
 import { m } from 'motion/react'
 import { reveal, useMayckon, useReduce } from '../../../context/MayckonContext'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import NotchedProjectCard from '../../ui/NotchedProjectCard/NotchedProjectCard'
 import Navbar from '../../../components/layout/Navbar/Navbar'
+import Footer from '../../../components/sections/Footer/Footer'
 import './Projects.css'
 
 export function Projects() {
   const { PROJECTS } = useMayckon()
   const reduceMotion = useReduce()
-  const navigate = useNavigate()
 
   const projetos = PROJECTS?.items ?? []
 
@@ -21,11 +21,11 @@ export function Projects() {
             <div className="ea-section-head">
               <div className="mb-10">
                 <Link
-                  to="/#top"
+                  to="/"
                   className="inline-flex items-center gap-2 font-ea-mono text-xs uppercase tracking-wider text-ea-muted hover:text-ea-accent transition-colors"
                 >
                   <span aria-hidden="true">←</span>
-                  <span>Voltar aos início</span>
+                  <span>Voltar ao início</span>
                 </Link>
               </div>
               <p className="ea-eyebrow">{PROJECTS.eyebrow}</p>
@@ -52,16 +52,13 @@ export function Projects() {
                   badge={project.categoria}
                   tags={project.tecnologias}
                   surface="var(--color-ea-page)"
-                  onClick={(e) => {
-                    navigate(`/projeto/${project.slug}`)
-                    e.preventDefault()
-                  }}
                 />
               </m.div>
             ))}
           </div>
         </div>
-      </section >
+      </section>
+      <Footer />
     </>
   )
 }
