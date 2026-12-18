@@ -20,9 +20,12 @@ export function NotchedProjectCard({
   surface = 'var(--color-ea-page)',
   accent,
   accentForeground = '#f6f4f0',
+  maxTags = 6,
   className,
   onClick,
 }) {
+  const tagsVisiveis = tags.slice(0, maxTags)
+  const temMais = tags.length > maxTags
   const tone = monochrome
     ? 'grayscale transition-[filter,transform] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0'
     : 'transition-transform duration-500'
@@ -125,11 +128,16 @@ export function NotchedProjectCard({
       {description && <p className="ea-project-desc mt-4">{description}</p>}
       {tags.length > 0 && (
         <ul className="ea-project-tags mt-5">
-          {tags.map((t, i) => (
+          {tagsVisiveis.map((t, i) => (
             <li key={`${t}-${i}`} className="ea-project-tag">
               {t}
             </li>
           ))}
+          {temMais && (
+            <li key="ea-project-tag-more" className="ea-project-tag ea-project-tag-more">
+              +{tags.length - maxTags}
+            </li>
+          )}
         </ul>
       )}
     </a>

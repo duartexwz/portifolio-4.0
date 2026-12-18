@@ -82,7 +82,7 @@ export function Technologies() {
             <div className="ea-tech-summary-divider" />
             <div className="ea-tech-summary-item">
               <span className="ea-tech-summary-num font-ea-display">
-                Full Stack
+                Full-Stack
               </span>
               <span className="ea-tech-summary-label font-ea-mono">
                 Front-end • Back-end • Infra
@@ -123,13 +123,7 @@ export function Technologies() {
 
                 <p className="ea-tech-cat">{tech.categoria}</p>
 
-                {/* Barra minimalista de domínio */}
-                <div className="ea-tech-bar">
-                  <div
-                    className="ea-tech-bar-fill"
-                    style={{ width: `${tech.porcentagem}%` }}
-                  />
-                </div>
+                <span className="ea-tech-nivel font-ea-mono">{tech.nivel}</span>
               </div>
             </m.div>
           ))}

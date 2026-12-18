@@ -31,6 +31,7 @@ export function useFeedbacks() {
   });
 
   const [loading, setLoading] = useState(() => feedbacks.length === 0);
+  const [error, setError] = useState(null);
 
   const salvarEAtualizar = useCallback((dadosFormatados) => {
     setFeedbacks(dadosFormatados);
@@ -42,24 +43,41 @@ export function useFeedbacks() {
   }, []);
 
   const recarregar = useCallback(async () => {
-    const formatados = await buscarDadosFeedbacks();
-    if (formatados) {
-      salvarEAtualizar(formatados);
+    try {
+      const formatados = await buscarDadosFeedbacks();
+      if (formatados) {
+        salvarEAtualizar(formatados);
+        setError(null);
+      } else {
+        setError('Não foi possível carregar os feedbacks.');
+      }
+    } catch {
+      setError('Não foi possível carregar os feedbacks.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [salvarEAtualizar]);
 
   useEffect(() => {
     let ativo = true;
 
     async function carregarInicial() {
-      const formatados = await buscarDadosFeedbacks();
-      if (!ativo) return;
+      try {
+        const formatados = await buscarDadosFeedbacks();
+        if (!ativo) return;
 
-      if (formatados) {
-        salvarEAtualizar(formatados);
+        if (formatados) {
+          salvarEAtualizar(formatados);
+          setError(null);
+        } else {
+          setError('Não foi possível carregar os feedbacks.');
+        }
+        setLoading(false);
+      } catch {
+        if (!ativo) return;
+        setError('Não foi possível carregar os feedbacks.');
+        setLoading(false);
       }
-      setLoading(false);
     }
 
     carregarInicial();
@@ -86,5 +104,5 @@ export function useFeedbacks() {
     };
   }, [recarregar, salvarEAtualizar]);
 
-  return { feedbacks, loading, recarregar };
+  return { feedbacks, loading, error, recarregar };
 }

@@ -71,6 +71,14 @@
   margin-top: 8px;
 }
 
+.ea-feedback-vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-ea-muted);
+  font-size: 14px;
+  padding-top: 24px;
+}
+
 .ea-feedback-cta {
   margin-top: 36px;
   display: flex;

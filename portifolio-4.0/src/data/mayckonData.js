@@ -20,13 +20,13 @@ export const HERO_DATA = {
   navStatus: { label: "Disponível", detail: "Entre em contato" },
   navLinks: {
     left: [
-      { label: "Início", href: "/", active: true },
-      { label: "Sobre", href: "/sobre" },
-      { label: "Serviços", href: "/servicos" },
+      { label: "Início", href: "#top", active: true },
+      { label: "Sobre", href: "#sobre" },
+      { label: "Serviços", href: "#servicos" },
     ],
     right: [
-      { label: "Projetos", href: "/projetos" },
-      { label: "Feedback", href: "/feedbacks" },
+      { label: "Projetos", href: "#projetos-destaques" },
+      { label: "Feedback", href: "#feedback" },
     ],
   },
   navCta: {
@@ -35,7 +35,7 @@ export const HERO_DATA = {
   },
   name: { first: "Mayckon", last: "Duarte" },
   intro: {
-    roles: ["Engenheiro de Software", "Desenvolvedor Full Stack"],
+    roles: ["Engenheiro de Software", "Desenvolvedor Full-Stack"],
     headline: ["Construindo sistemas web, ", "APIs e arquitetura escalável."],
     description:
       "Soluções sob medida com Python, FastAPI, React e PostgreSQL - do planejamento de banco de dados ao deploy em produção.",

@@ -9,6 +9,32 @@ export default function ProjetosDestaques() {
   const reduceMotion = useReduce()
   const navigate = useNavigate()
 
+  // Tags estratégicas/integrações de valor exibidas primeiro nos cards da home
+  const TAGS_ESTRATEGICAS = [
+    'Mercado Pago',
+    'PostgreSQL',
+    'Docker',
+    'Supabase',
+    'Correios',
+    'React',
+    'TypeScript',
+    'Node.js',
+    'Python',
+    'FastAPI',
+  ]
+
+  const ordenarTecnologias = (tecnologias) => {
+    const lista = [...(tecnologias ?? [])]
+    return lista.sort((a, b) => {
+      const ia = TAGS_ESTRATEGICAS.indexOf(a)
+      const ib = TAGS_ESTRATEGICAS.indexOf(b)
+      if (ia === -1 && ib === -1) return 0
+      if (ia === -1) return 1
+      if (ib === -1) return -1
+      return ia - ib
+    })
+  }
+
   const destaqueProjects = (PROJECTS?.items ?? []).slice(0, 3)
 
   return (
@@ -44,7 +70,7 @@ export default function ProjetosDestaques() {
                 image={project.image}
                 imageAlt={`${project.title} - projeto desenvolvido por Mayckon Duarte`}
                 badge={project.categoria}
-                tags={project.tecnologias}
+                tags={ordenarTecnologias(project.tecnologias)}
                 surface="var(--color-ea-page)"
                 onClick={(e) => {
                   navigate(`/projeto/${project.slug}`)
